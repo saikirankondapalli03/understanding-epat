@@ -1,80 +1,60 @@
-# Python Interview Muscle — 133 Exercises & Solutions
+# Python Interview Muscle — Questions & Answers
 
-For Java engineers (12+ years) pivoting to **Python backend** and **AI engineer** interviews.
+133 Q&A drills for Java → Python (backend / AI engineer interviews).
 
-No tutorial rot. Each drill has a **Java trap**, a short prompt, and an idiomatic solution.
-Prefer writing the answer yourself first; solutions are right below each prompt so you can check fast.
-
-## How to use
-
-1. Read the Java trap.
-2. Solve without peeking (15 minutes max struggle).
-3. Compare to the solution — note the *idiom*, not just correctness.
-4. Say out loud: *In Java I would… / In Python I…*
-
-Optional runnable stubs live in `stubs/` if you want a file to edit:
-
-```bash
-cd python-interview-muscle
-python3 -m muscle show 42
-python3 -m muscle reveal 42
-python3 -m muscle check --solutions   # 133/133
-```
+Format for every item: **Question** then **Answer**.
+Cover the question, write your solution, then read the answer.
 
 ## Tracks
 
-| Track | Count | Focus |
-|-------|------:|-------|
-| 01 — Java → Python rewiring | 15 | see section below |
-| 02 — Data model & dunders | 12 | see section below |
-| 03 — Iterators, generators, itertools | 15 | see section below |
-| 04 — Functions, closures, decorators | 12 | see section below |
-| 05 — Collections mastery | 15 | see section below |
-| 06 — Algorithms in Pythonic style | 15 | see section below |
-| 07 — Concurrency & asyncio | 12 | see section below |
-| 08 — Backend muscle | 15 | see section below |
-| 09 — AI engineer Python | 12 | see section below |
-| 10 — Typing, packaging, tests | 10 | see section below |
+- 01 — Java → Python rewiring (15)
+- 02 — Data model & dunders (12)
+- 03 — Iterators, generators, itertools (15)
+- 04 — Functions, closures, decorators (12)
+- 05 — Collections mastery (15)
+- 06 — Algorithms in Pythonic style (15)
+- 07 — Concurrency & asyncio (12)
+- 08 — Backend muscle (15)
+- 09 — AI engineer Python (12)
+- 10 — Typing, packaging, tests (10)
 
 ---
 
 ## 01 — Java → Python rewiring
 
-### 001. Tuple swap without temp
+### Q001. Tuple swap without temp
 
-**Difficulty:** easy · **Slug:** `tuple-swap`
+*easy*
 
-**Java trap:** Java needs a temp variable or array swap helper.
-
-**Prompt**
+**Question**
 
 Return (b, a) using tuple unpacking. No temp variable, no list.
 
-<details>
-<summary>Solution</summary>
+*Java trap:* Java needs a temp variable or array swap helper.
+
+**Answer**
 
 ```python
 def swap(a, b):
     return b, a
 ```
 
-</details>
+---
 
-### 002. Star-unpack head / rest / tail
+### Q002. Star-unpack head / rest / tail
 
-**Difficulty:** easy · **Slug:** `unpack-rest`
+*easy*
 
-**Java trap:** Java arrays force manual index math; Python unpacks.
-
-**Prompt**
+**Question**
 
 Given a non-empty sequence, return (first, middle_list, last).
 middle_list is everything between first and last (possibly empty).
 For a single-element sequence, treat first==last and middle=[].
 Actually: require len >= 2. For len==1, raise ValueError.
 
-<details>
-<summary>Solution</summary>
+*Java trap:* Java arrays force manual index math; Python unpacks.
+
+**Answer**
 
 ```python
 def head_rest_tail(xs):
@@ -84,42 +64,40 @@ def head_rest_tail(xs):
     return first, middle, last
 ```
 
-</details>
+---
 
-### 003. Filter by Python truthiness
+### Q003. Filter by Python truthiness
 
-**Difficulty:** easy · **Slug:** `truthiness-filter`
+*easy*
 
-**Java trap:** Java has no single truthiness; empty list/0/'' are falsey in Python.
-
-**Prompt**
+**Question**
 
 Return a new list keeping only truthy values (use bool protocol, not `is True`).
 
-<details>
-<summary>Solution</summary>
+*Java trap:* Java has no single truthiness; empty list/0/'' are falsey in Python.
+
+**Answer**
 
 ```python
 def keep_truthy(xs):
     return [x for x in xs if x]
 ```
 
-</details>
+---
 
-### 004. EAFP parse ints from mixed list
+### Q004. EAFP parse ints from mixed list
 
-**Difficulty:** easy · **Slug:** `eafp-parse-int`
+*easy*
 
-**Java trap:** Java LBYL with instanceof; Python prefers try/except (EAFP).
-
-**Prompt**
+**Question**
 
 Given a list of mixed objects, return a list of ints successfully parsed
 via int(x). Skip values that raise ValueError or TypeError. Do not
 pre-check types — use EAFP.
 
-<details>
-<summary>Solution</summary>
+*Java trap:* Java LBYL with instanceof; Python prefers try/except (EAFP).
+
+**Answer**
 
 ```python
 def parse_ints(xs):
@@ -132,21 +110,20 @@ def parse_ints(xs):
     return out
 ```
 
-</details>
+---
 
-### 005. Rotate list with slicing
+### Q005. Rotate list with slicing
 
-**Difficulty:** easy · **Slug:** `slice-rotate`
+*easy*
 
-**Java trap:** Java Collections.rotate or manual loops; Python slicing is O(n) and clear.
-
-**Prompt**
+**Question**
 
 Rotate list xs left by k positions (k may be > len or negative).
 Return a new list. Empty list → empty list.
 
-<details>
-<summary>Solution</summary>
+*Java trap:* Java Collections.rotate or manual loops; Python slicing is O(n) and clear.
+
+**Answer**
 
 ```python
 def rotate_left(xs, k):
@@ -157,62 +134,59 @@ def rotate_left(xs, k):
     return xs[k:] + xs[:k]
 ```
 
-</details>
+---
 
-### 006. Nested dict get without KeyError
+### Q006. Nested dict get without KeyError
 
-**Difficulty:** easy · **Slug:** `dict-get-default`
+*easy*
 
-**Java trap:** Java Map.get returns null; chaining NPEs. Use .get with defaults.
-
-**Prompt**
+**Question**
 
 Return data['user']['profile']['name'] if the path exists, else default.
 Do not use try/except. Do not use pandas.
 
-<details>
-<summary>Solution</summary>
+*Java trap:* Java Map.get returns null; chaining NPEs. Use .get with defaults.
+
+**Answer**
 
 ```python
 def nested_name(data, default='anonymous'):
     return data.get('user', {}).get('profile', {}).get('name', default)
 ```
 
-</details>
+---
 
-### 007. Index-aware transform with enumerate
+### Q007. Index-aware transform with enumerate
 
-**Difficulty:** easy · **Slug:** `enumerate-pairs`
+*easy*
 
-**Java trap:** Java indexed for-loop; Python uses enumerate.
-
-**Prompt**
+**Question**
 
 Return list of strings f'{i}:{value}' for each item, i starting at start.
 
-<details>
-<summary>Solution</summary>
+*Java trap:* Java indexed for-loop; Python uses enumerate.
+
+**Answer**
 
 ```python
 def label_items(xs, start=0):
     return [f'{i}:{v}' for i, v in enumerate(xs, start=start)]
 ```
 
-</details>
+---
 
-### 008. Zip dict from parallel lists (strict)
+### Q008. Zip dict from parallel lists (strict)
 
-**Difficulty:** easy · **Slug:** `zip-strict`
+*easy*
 
-**Java trap:** Java needs a loop and length check; zip(strict=True) is the Python 3.10+ idiom.
-
-**Prompt**
+**Question**
 
 Build a dict from keys and values. If lengths differ, raise ValueError.
 Use zip(strict=True) if available; otherwise emulate.
 
-<details>
-<summary>Solution</summary>
+*Java trap:* Java needs a loop and length check; zip(strict=True) is the Python 3.10+ idiom.
+
+**Answer**
 
 ```python
 def dict_from_parallel(keys, values):
@@ -224,42 +198,40 @@ def dict_from_parallel(keys, values):
         return dict(zip(keys, values))
 ```
 
-</details>
+---
 
-### 009. Identity vs equality helper
+### Q009. Identity vs equality helper
 
-**Difficulty:** easy · **Slug:** `is-vs-eq`
+*easy*
 
-**Java trap:** Java == is reference for objects; equals() for value. Python == is value, is is identity.
-
-**Prompt**
+**Question**
 
 Return a tuple (equal, identical) for a and b comparing with == and is.
 
-<details>
-<summary>Solution</summary>
+*Java trap:* Java == is reference for objects; equals() for value. Python == is value, is is identity.
+
+**Answer**
 
 ```python
 def compare_pair(a, b):
     return (a == b, a is b)
 ```
 
-</details>
+---
 
-### 010. Walrus operator chunk loop
+### Q010. Walrus operator chunk loop
 
-**Difficulty:** medium · **Slug:** `walrus-chunk-read`
+*medium*
 
-**Java trap:** Java while((n=read())!=-1); Python 3.8+ walrus does the same cleanly.
-
-**Prompt**
+**Question**
 
 Given a callable read_chunk() that returns a list of items or [] when done,
 collect all items into one list. Use the walrus operator in a while loop.
 Do not call read_chunk more than necessary.
 
-<details>
-<summary>Solution</summary>
+*Java trap:* Java while((n=read())!=-1); Python 3.8+ walrus does the same cleanly.
+
+**Answer**
 
 ```python
 def drain_chunks(read_chunk):
@@ -269,21 +241,20 @@ def drain_chunks(read_chunk):
     return out
 ```
 
-</details>
+---
 
-### 011. with-statement temp file pattern
+### Q011. with-statement temp file pattern
 
-**Difficulty:** medium · **Slug:** `context-temp-file`
+*medium*
 
-**Java trap:** Java try-with-resources; Python `with` is the same idea — always show it.
-
-**Prompt**
+**Question**
 
 Write text to path using a with-open context manager (utf-8), then read it
 back and return the content. Truncate/overwrite if exists.
 
-<details>
-<summary>Solution</summary>
+*Java trap:* Java try-with-resources; Python `with` is the same idea — always show it.
+
+**Answer**
 
 ```python
 def write_and_read(path, text):
@@ -293,37 +264,34 @@ def write_and_read(path, text):
         return f.read()
 ```
 
-</details>
+---
 
-### 012. Debug f-string self-documenting
+### Q012. Debug f-string self-documenting
 
-**Difficulty:** easy · **Slug:** `fstring-debug`
+*easy*
 
-**Java trap:** Java string concat / SLF4J; Python 3.8 f'{x=}' is interview candy when used tastefully.
-
-**Prompt**
+**Question**
 
 Given name and score, return a debug string exactly like:
 name='Ada' score=99
 using self-documenting f-string syntax (no manual labels beyond the vars).
 
-<details>
-<summary>Solution</summary>
+*Java trap:* Java string concat / SLF4J; Python 3.8 f'{x=}' is interview candy when used tastefully.
+
+**Answer**
 
 ```python
 def debug_score(name, score):
     return f'{name=} {score=}'
 ```
 
-</details>
+---
 
-### 013. Structural pattern match on status
+### Q013. Structural pattern match on status
 
-**Difficulty:** medium · **Slug:** `match-http`
+*medium*
 
-**Java trap:** Java switch expressions; Python 3.10 match/case with guards.
-
-**Prompt**
+**Question**
 
 Classify HTTP status code:
   1xx -> 'informational'
@@ -334,8 +302,9 @@ Classify HTTP status code:
   else -> 'invalid'
 Use match/case (not a chain of ifs).
 
-<details>
-<summary>Solution</summary>
+*Java trap:* Java switch expressions; Python 3.10 match/case with guards.
+
+**Answer**
 
 ```python
 def http_class(code):
@@ -354,42 +323,40 @@ def http_class(code):
             return 'invalid'
 ```
 
-</details>
+---
 
-### 014. Kwargs overlay on defaults
+### Q014. Kwargs overlay on defaults
 
-**Difficulty:** easy · **Slug:** `kwargs-merge-config`
+*easy*
 
-**Java trap:** Java Builder pattern; Python dict merge | or {**a, **b}.
-
-**Prompt**
+**Question**
 
 Merge defaults and overrides (overrides win). Return a new dict.
 Neither input should be mutated.
 
-<details>
-<summary>Solution</summary>
+*Java trap:* Java Builder pattern; Python dict merge | or {**a, **b}.
+
+**Answer**
 
 ```python
 def merge_config(defaults, overrides):
     return {**defaults, **overrides}
 ```
 
-</details>
+---
 
-### 015. Pathlib collect suffixes
+### Q015. Pathlib collect suffixes
 
-**Difficulty:** medium · **Slug:** `pathlib-suffix-walk`
+*medium*
 
-**Java trap:** Java NIO Files.walk; Python pathlib is the modern answer.
-
-**Prompt**
+**Question**
 
 Recursively find all files under root with the given suffix (e.g. '.py').
 Return sorted paths as strings. Use pathlib.
 
-<details>
-<summary>Solution</summary>
+*Java trap:* Java NIO Files.walk; Python pathlib is the modern answer.
+
+**Answer**
 
 ```python
 from pathlib import Path
@@ -399,24 +366,23 @@ def find_by_suffix(root, suffix):
     return sorted(str(p) for p in root.rglob(f'*{suffix}') if p.is_file())
 ```
 
-</details>
+---
 
 ## 02 — Data model & dunders
 
-### 016. Point with __repr__ and __str__
+### Q016. Point with __repr__ and __str__
 
-**Difficulty:** easy · **Slug:** `repr-vs-str`
+*easy*
 
-**Java trap:** Java toString serves both; Python splits debug (__repr__) vs human (__str__).
-
-**Prompt**
+**Question**
 
 Implement class Point(x, y) with:
   str(p) -> '(x, y)'
   repr(p) -> 'Point(x, y)' with values.
 
-<details>
-<summary>Solution</summary>
+*Java trap:* Java toString serves both; Python splits debug (__repr__) vs human (__str__).
+
+**Answer**
 
 ```python
 class Point:
@@ -431,21 +397,20 @@ class Point:
         return f'Point({self.x}, {self.y})'
 ```
 
-</details>
+---
 
-### 017. Equality + hash for value object
+### Q017. Equality + hash for value object
 
-**Difficulty:** medium · **Slug:** `eq-hash-frozen`
+*medium*
 
-**Java trap:** Java equals/hashCode contract; same in Python — mutable hashed objects are a footgun.
-
-**Prompt**
+**Question**
 
 Implement immutable UserId(value: str) usable as dict keys.
 Equal when value equal. Raise TypeError if value is not str.
 
-<details>
-<summary>Solution</summary>
+*Java trap:* Java equals/hashCode contract; same in Python — mutable hashed objects are a footgun.
+
+**Answer**
 
 ```python
 class UserId:
@@ -470,21 +435,20 @@ class UserId:
         return hash((UserId, self._value))
 ```
 
-</details>
+---
 
-### 018. Ordered dataclass
+### Q018. Ordered dataclass
 
-**Difficulty:** easy · **Slug:** `dataclass-order`
+*easy*
 
-**Java trap:** Java record + Comparable; Python dataclass(order=True).
-
-**Prompt**
+**Question**
 
 Create a dataclass Version(major, minor, patch) that sorts naturally
 and is frozen. Field order defines comparison.
 
-<details>
-<summary>Solution</summary>
+*Java trap:* Java record + Comparable; Python dataclass(order=True).
+
+**Answer**
 
 ```python
 from dataclasses import dataclass
@@ -496,21 +460,20 @@ class Version:
     patch: int
 ```
 
-</details>
+---
 
-### 019. Sequence protocol Vector
+### Q019. Sequence protocol Vector
 
-**Difficulty:** medium · **Slug:** `getitem-vector`
+*medium*
 
-**Java trap:** Java List interface; Python __len__ + __getitem__ enables iteration/slicing.
-
-**Prompt**
+**Question**
 
 Vector wrapping a list of numbers. Support len(), indexing, and slicing
 (slicing returns a new Vector). Iteration should work automatically.
 
-<details>
-<summary>Solution</summary>
+*Java trap:* Java List interface; Python __len__ + __getitem__ enables iteration/slicing.
+
+**Answer**
 
 ```python
 class Vector:
@@ -530,21 +493,20 @@ class Vector:
         return f'Vector({self._data!r})'
 ```
 
-</details>
+---
 
-### 020. Context manager timer
+### Q020. Context manager timer
 
-**Difficulty:** medium · **Slug:** `context-timer`
+*medium*
 
-**Java trap:** Java AutoCloseable; Python __enter__/__exit__ or contextlib.
-
-**Prompt**
+**Question**
 
 Timer context manager. On exit, set .elapsed to seconds (float) spent inside.
 Use time.perf_counter. Suppress nothing.
 
-<details>
-<summary>Solution</summary>
+*Java trap:* Java AutoCloseable; Python __enter__/__exit__ or contextlib.
+
+**Answer**
 
 ```python
 import time
@@ -560,21 +522,20 @@ class Timer:
         return False
 ```
 
-</details>
+---
 
-### 021. contextlib.contextmanager generator
+### Q021. contextlib.contextmanager generator
 
-**Difficulty:** medium · **Slug:** `contextlib-closing`
+*medium*
 
-**Java trap:** Generator-based resource lifecycle is a Python-specific idiom interviewers love.
-
-**Prompt**
+**Question**
 
 Write @contextmanager function acquired(lock) that acquires lock (call .acquire()),
 yields the lock, and always releases in finally.
 
-<details>
-<summary>Solution</summary>
+*Java trap:* Generator-based resource lifecycle is a Python-specific idiom interviewers love.
+
+**Answer**
 
 ```python
 from contextlib import contextmanager
@@ -588,21 +549,20 @@ def acquired(lock):
         lock.release()
 ```
 
-</details>
+---
 
-### 022. Callable object with __call__
+### Q022. Callable object with __call__
 
-**Difficulty:** easy · **Slug:** `callable-counter`
+*easy*
 
-**Java trap:** Java Function/Supplier interfaces; Python any object can be callable.
-
-**Prompt**
+**Question**
 
 Counter() instance: each call increments and returns the new count.
 Start at 0; first call returns 1.
 
-<details>
-<summary>Solution</summary>
+*Java trap:* Java Function/Supplier interfaces; Python any object can be callable.
+
+**Answer**
 
 ```python
 class CounterCall:
@@ -614,21 +574,20 @@ class CounterCall:
         return self.count
 ```
 
-</details>
+---
 
-### 023. Validated property
+### Q023. Validated property
 
-**Difficulty:** medium · **Slug:** `property-validated`
+*medium*
 
-**Java trap:** Java getters/setters; Python @property keeps attribute syntax.
-
-**Prompt**
+**Question**
 
 class Temperature with .celsius property. Setter rejects values below -273.15
 with ValueError. Init via Temperature(celsius=...).
 
-<details>
-<summary>Solution</summary>
+*Java trap:* Java getters/setters; Python @property keeps attribute syntax.
+
+**Answer**
 
 ```python
 class Temperature:
@@ -646,23 +605,22 @@ class Temperature:
         self._celsius = value
 ```
 
-</details>
+---
 
-### 024. Typing Protocol for dump()
+### Q024. Typing Protocol for dump()
 
-**Difficulty:** medium · **Slug:** `protocol-dumpable`
+*medium*
 
-**Java trap:** Java interfaces; Python Protocol is structural typing (duck typing + types).
-
-**Prompt**
+**Question**
 
 Define Protocol Dumpable with method dump(self) -> dict.
 Implement to_jsonable(obj: Dumpable) -> dict that calls dump().
 Also implement User(name) with dump.
 (Runtime check optional; focus on Protocol + function.)
 
-<details>
-<summary>Solution</summary>
+*Java trap:* Java interfaces; Python Protocol is structural typing (duck typing + types).
+
+**Answer**
 
 ```python
 from typing import Protocol
@@ -681,21 +639,20 @@ def to_jsonable(obj: Dumpable) -> dict:
     return obj.dump()
 ```
 
-</details>
+---
 
-### 025. __slots__ tiny record
+### Q025. __slots__ tiny record
 
-**Difficulty:** easy · **Slug:** `slots-memory`
+*easy*
 
-**Java trap:** Java objects have fixed fields; Python __dict__ is flexible but heavier — slots when it matters.
-
-**Prompt**
+**Question**
 
 class Node with __slots__ = ('value', 'next'). Init value, next=None.
 Assigning an unknown attribute must raise AttributeError.
 
-<details>
-<summary>Solution</summary>
+*Java trap:* Java objects have fixed fields; Python __dict__ is flexible but heavier — slots when it matters.
+
+**Answer**
 
 ```python
 class Node:
@@ -706,23 +663,22 @@ class Node:
         self.next = next
 ```
 
-</details>
+---
 
-### 026. Simple data descriptor
+### Q026. Simple data descriptor
 
-**Difficulty:** hard · **Slug:** `descriptor-logged-attr`
+*hard*
 
-**Java trap:** Rare in Java; descriptors power @property and ORMs — senior signal if you know them.
-
-**Prompt**
+**Question**
 
 LoggedAttr descriptor: stores per-instance value under a private name.
 On set, append (name, value) to instance._log list (create if missing).
 On get, return stored value or default if unset.
 class Demo: x = LoggedAttr('x', default=0)
 
-<details>
-<summary>Solution</summary>
+*Java trap:* Rare in Java; descriptors power @property and ORMs — senior signal if you know them.
+
+**Answer**
 
 ```python
 class LoggedAttr:
@@ -747,21 +703,20 @@ class Demo:
     x = LoggedAttr('x', default=0)
 ```
 
-</details>
+---
 
-### 027. ABC repository interface
+### Q027. ABC repository interface
 
-**Difficulty:** medium · **Slug:** `abc-repository`
+*medium*
 
-**Java trap:** Java abstract class/interface; Python abc.ABC + @abstractmethod.
-
-**Prompt**
+**Question**
 
 Abstract Repository with abstract get(id) and save(entity).
 InMemoryRepo implements with a dict. save uses entity.id as key.
 
-<details>
-<summary>Solution</summary>
+*Java trap:* Java abstract class/interface; Python abc.ABC + @abstractmethod.
+
+**Answer**
 
 ```python
 from abc import ABC, abstractmethod
@@ -787,22 +742,21 @@ class InMemoryRepo(Repository):
         return entity
 ```
 
-</details>
+---
 
 ## 03 — Iterators, generators, itertools
 
-### 028. Countdown generator
+### Q028. Countdown generator
 
-**Difficulty:** easy · **Slug:** `gen-countdown`
+*easy*
 
-**Java trap:** Java Iterator/Stream; Python yield is lighter and stateful.
-
-**Prompt**
+**Question**
 
 Yield n, n-1, ... 1. If n<=0, yield nothing.
 
-<details>
-<summary>Solution</summary>
+*Java trap:* Java Iterator/Stream; Python yield is lighter and stateful.
+
+**Answer**
 
 ```python
 def countdown(n):
@@ -811,21 +765,20 @@ def countdown(n):
         n -= 1
 ```
 
-</details>
+---
 
-### 029. Generators are single-pass
+### Q029. Generators are single-pass
 
-**Difficulty:** easy · **Slug:** `gen-exhaust-once`
+*easy*
 
-**Java trap:** Java Streams also single-pass; candidates forget and 'reuse' a generator.
-
-**Prompt**
+**Question**
 
 Implement sum_twice(iterable) that tries to sum an iterable twice and returns
 (first_sum, second_sum). This demonstrates generators exhaust.
 
-<details>
-<summary>Solution</summary>
+*Java trap:* Java Streams also single-pass; candidates forget and 'reuse' a generator.
+
+**Answer**
 
 ```python
 def sum_twice(iterable):
@@ -835,20 +788,19 @@ def sum_twice(iterable):
     return first, second
 ```
 
-</details>
+---
 
-### 030. yield from flatten one level
+### Q030. yield from flatten one level
 
-**Difficulty:** easy · **Slug:** `yield-from-flatten`
+*easy*
 
-**Java trap:** Java flatMap; Python yield from delegates iteration.
-
-**Prompt**
+**Question**
 
 Flatten one level: flatten([[1,2],[3],[],[4,5]]) -> 1..5 as generator.
 
-<details>
-<summary>Solution</summary>
+*Java trap:* Java flatMap; Python yield from delegates iteration.
+
+**Answer**
 
 ```python
 def flatten(list_of_lists):
@@ -856,20 +808,19 @@ def flatten(list_of_lists):
         yield from xs
 ```
 
-</details>
+---
 
-### 031. Sliding window iterator
+### Q031. Sliding window iterator
 
-**Difficulty:** medium · **Slug:** `sliding-window`
+*medium*
 
-**Java trap:** Common ML/backend batching cousin; use collections.deque.
-
-**Prompt**
+**Question**
 
 Yield tuples of size size over xs. If len(xs) < size, yield nothing.
 
-<details>
-<summary>Solution</summary>
+*Java trap:* Common ML/backend batching cousin; use collections.deque.
+
+**Answer**
 
 ```python
 from collections import deque
@@ -890,21 +841,20 @@ def window(xs, size):
         yield tuple(buf)
 ```
 
-</details>
+---
 
-### 032. Batch iterable into lists of n
+### Q032. Batch iterable into lists of n
 
-**Difficulty:** medium · **Slug:** `batched-iter`
+*medium*
 
-**Java trap:** Guava Lists.partition; Python 3.12 itertools.batched — implement yourself.
-
-**Prompt**
+**Question**
 
 Yield lists of at most n items from iterable. Last batch may be smaller.
 n must be >= 1.
 
-<details>
-<summary>Solution</summary>
+*Java trap:* Guava Lists.partition; Python 3.12 itertools.batched — implement yourself.
+
+**Answer**
 
 ```python
 def batched(iterable, n):
@@ -920,21 +870,20 @@ def batched(iterable, n):
         yield batch
 ```
 
-</details>
+---
 
-### 033. groupby runs of consecutive keys
+### Q033. groupby runs of consecutive keys
 
-**Difficulty:** medium · **Slug:** `itertools-groupby-words`
+*medium*
 
-**Java trap:** groupby only groups *consecutive* keys — classic interview trap.
-
-**Prompt**
+**Question**
 
 Given a pre-sorted list of (key, value), return dict key -> list of values
 using itertools.groupby.
 
-<details>
-<summary>Solution</summary>
+*Java trap:* groupby only groups *consecutive* keys — classic interview trap.
+
+**Answer**
 
 ```python
 from itertools import groupby
@@ -947,20 +896,19 @@ def group_sorted(pairs):
     return out
 ```
 
-</details>
+---
 
-### 034. Pagination with islice
+### Q034. Pagination with islice
 
-**Difficulty:** easy · **Slug:** `islice-page`
+*easy*
 
-**Java trap:** Stream.skip/limit; itertools.islice is the stdlib tool.
-
-**Prompt**
+**Question**
 
 Return page (0-based) of size page_size from xs as a list.
 
-<details>
-<summary>Solution</summary>
+*Java trap:* Stream.skip/limit; itertools.islice is the stdlib tool.
+
+**Answer**
 
 ```python
 from itertools import islice
@@ -970,21 +918,20 @@ def page(xs, page_size, page_idx):
     return list(islice(xs, start, start + page_size))
 ```
 
-</details>
+---
 
-### 035. tee for dual pass
+### Q035. tee for dual pass
 
-**Difficulty:** medium · **Slug:** `tee-branch`
+*medium*
 
-**Java trap:** Need two passes over a one-shot iterator without list() — itertools.tee.
-
-**Prompt**
+**Question**
 
 Given a one-shot iterable of numbers, return (count, total) without
 converting the whole thing to a list first. Use itertools.tee.
 
-<details>
-<summary>Solution</summary>
+*Java trap:* Need two passes over a one-shot iterator without list() — itertools.tee.
+
+**Answer**
 
 ```python
 from itertools import tee
@@ -994,20 +941,19 @@ def count_and_sum(iterable):
     return sum(1 for _ in a), sum(b)
 ```
 
-</details>
+---
 
-### 036. Running balance with accumulate
+### Q036. Running balance with accumulate
 
-**Difficulty:** easy · **Slug:** `accumulate-running`
+*easy*
 
-**Java trap:** Manual loop is fine; accumulate shows stdlib fluency.
-
-**Prompt**
+**Question**
 
 Given deltas starting from 0, return list of running balances via itertools.accumulate.
 
-<details>
-<summary>Solution</summary>
+*Java trap:* Manual loop is fine; accumulate shows stdlib fluency.
+
+**Answer**
 
 ```python
 from itertools import accumulate
@@ -1016,20 +962,19 @@ def running_balance(deltas):
     return list(accumulate(deltas))
 ```
 
-</details>
+---
 
-### 037. Unique ever-seen lazy
+### Q037. Unique ever-seen lazy
 
-**Difficulty:** medium · **Slug:** `unique-everseen`
+*medium*
 
-**Java trap:** LinkedHashSet; Python generator + set for lazy unique.
-
-**Prompt**
+**Question**
 
 Yield unique items preserving first-seen order (lazy).
 
-<details>
-<summary>Solution</summary>
+*Java trap:* LinkedHashSet; Python generator + set for lazy unique.
+
+**Answer**
 
 ```python
 def unique_everseen(iterable):
@@ -1040,21 +985,20 @@ def unique_everseen(iterable):
             yield item
 ```
 
-</details>
+---
 
-### 038. Round-robin merge
+### Q038. Round-robin merge
 
-**Difficulty:** hard · **Slug:** `roundrobin`
+*hard*
 
-**Java trap:** Fair scheduling across iterators — good concurrency mental model.
-
-**Prompt**
+**Question**
 
 Round-robin yield from multiple iterables until all exhausted.
 Skip exhausted ones. roundrobin('ABC', 'D', 'EF') -> A D E B F C
 
-<details>
-<summary>Solution</summary>
+*Java trap:* Fair scheduling across iterators — good concurrency mental model.
+
+**Answer**
 
 ```python
 from itertools import cycle, islice
@@ -1072,41 +1016,39 @@ def roundrobin(*iterables):
             nexts = cycle(islice(nexts, pending))
 ```
 
-</details>
+---
 
-### 039. Lazy processing pipeline
+### Q039. Lazy processing pipeline
 
-**Difficulty:** medium · **Slug:** `pipeline-lazy`
+*medium*
 
-**Java trap:** Stream pipeline; keep generators — no intermediate lists.
-
-**Prompt**
+**Question**
 
 pipeline(nums): yield str(n*n) for even n only, lazy.
 
-<details>
-<summary>Solution</summary>
+*Java trap:* Stream pipeline; keep generators — no intermediate lists.
+
+**Answer**
 
 ```python
 def pipeline(nums):
     return (str(n * n) for n in nums if n % 2 == 0)
 ```
 
-</details>
+---
 
-### 040. Generator .send for running average
+### Q040. Generator .send for running average
 
-**Difficulty:** hard · **Slug:** `send-running-avg`
+*hard*
 
-**Java trap:** Coroutines via send() — niche but shows depth beyond for-loops.
-
-**Prompt**
+**Question**
 
 running_avg() coroutine: prime with next()/__next__, then send numbers.
 After each send, yield the arithmetic mean so far. Send None to stop.
 
-<details>
-<summary>Solution</summary>
+*Java trap:* Coroutines via send() — niche but shows depth beyond for-loops.
+
+**Answer**
 
 ```python
 def running_avg():
@@ -1122,41 +1064,39 @@ def running_avg():
         avg = total / count
 ```
 
-</details>
+---
 
-### 041. iter(callable, sentinel)
+### Q041. iter(callable, sentinel)
 
-**Difficulty:** medium · **Slug:** `iter-with-sentinel`
+*medium*
 
-**Java trap:** Two-arg iter is underused and very Pythonic for readers.
-
-**Prompt**
+**Question**
 
 drain_reader(read_fn, sentinel='') collects read_fn() results until sentinel.
 Use iter(read_fn, sentinel).
 
-<details>
-<summary>Solution</summary>
+*Java trap:* Two-arg iter is underused and very Pythonic for readers.
+
+**Answer**
 
 ```python
 def drain_reader(read_fn, sentinel=''):
     return list(iter(read_fn, sentinel))
 ```
 
-</details>
+---
 
-### 042. Pairwise differences
+### Q042. Pairwise differences
 
-**Difficulty:** easy · **Slug:** `pairwise-diff`
+*easy*
 
-**Java trap:** Implement pairwise (itertools.pairwise in 3.10+).
-
-**Prompt**
+**Question**
 
 Return list of (b-a) for consecutive pairs in xs.
 
-<details>
-<summary>Solution</summary>
+*Java trap:* Implement pairwise (itertools.pairwise in 3.10+).
+
+**Answer**
 
 ```python
 def diffs(xs):
@@ -1172,22 +1112,21 @@ def diffs(xs):
     return out
 ```
 
-</details>
+---
 
 ## 04 — Functions, closures, decorators
 
-### 043. Closure factory
+### Q043. Closure factory
 
-**Difficulty:** easy · **Slug:** `closure-maker`
+*easy*
 
-**Java trap:** Java lambdas capture effectively-final; Python closes over names (late binding!).
-
-**Prompt**
+**Question**
 
 make_multiplier(n) returns a function that multiplies its argument by n.
 
-<details>
-<summary>Solution</summary>
+*Java trap:* Java lambdas capture effectively-final; Python closes over names (late binding!).
+
+**Answer**
 
 ```python
 def make_multiplier(n):
@@ -1196,41 +1135,39 @@ def make_multiplier(n):
     return inner
 ```
 
-</details>
+---
 
-### 044. Fix late-binding lambdas
+### Q044. Fix late-binding lambdas
 
-**Difficulty:** medium · **Slug:** `late-binding-trap`
+*medium*
 
-**Java trap:** Classic Python gotcha: lambdas in loop capture variable, not value.
-
-**Prompt**
+**Question**
 
 make_adders(n) should return a list of n functions where funcs[i](x) == x+i.
 Fix the late-binding bug (do not use a class).
 
-<details>
-<summary>Solution</summary>
+*Java trap:* Classic Python gotcha: lambdas in loop capture variable, not value.
+
+**Answer**
 
 ```python
 def make_adders(n):
     return [lambda x, i=i: x + i for i in range(n)]
 ```
 
-</details>
+---
 
-### 045. Safe default for accumulating list
+### Q045. Safe default for accumulating list
 
-**Difficulty:** easy · **Slug:** `mutable-default`
+*easy*
 
-**Java trap:** Mutable default args are shared — deadly interview filter.
-
-**Prompt**
+**Question**
 
 append_item(item, bucket=None) appends to bucket (new list if None) and returns it.
 
-<details>
-<summary>Solution</summary>
+*Java trap:* Mutable default args are shared — deadly interview filter.
+
+**Answer**
 
 ```python
 def append_item(item, bucket=None):
@@ -1240,21 +1177,20 @@ def append_item(item, bucket=None):
     return bucket
 ```
 
-</details>
+---
 
-### 046. Timing decorator with wraps
+### Q046. Timing decorator with wraps
 
-**Difficulty:** medium · **Slug:** `decorator-time`
+*medium*
 
-**Java trap:** Annotations/AOP; Python decorators + functools.wraps preserve metadata.
-
-**Prompt**
+**Question**
 
 timed(fn) decorator: set fn_wrapper.last_elapsed after each call (perf_counter).
 Preserve __name__ via wraps.
 
-<details>
-<summary>Solution</summary>
+*Java trap:* Annotations/AOP; Python decorators + functools.wraps preserve metadata.
+
+**Answer**
 
 ```python
 import time
@@ -1272,21 +1208,20 @@ def timed(fn):
     return wrapper
 ```
 
-</details>
+---
 
-### 047. Parameterized retry decorator
+### Q047. Parameterized retry decorator
 
-**Difficulty:** medium · **Slug:** `decorator-retry`
+*medium*
 
-**Java trap:** Resilience4j annotations; show decorator factories (decorator with args).
-
-**Prompt**
+**Question**
 
 retry(times, exceptions=(Exception,)) retries the function up to times
 on matching exceptions. After final failure, re-raise.
 
-<details>
-<summary>Solution</summary>
+*Java trap:* Resilience4j annotations; show decorator factories (decorator with args).
+
+**Answer**
 
 ```python
 from functools import wraps
@@ -1306,20 +1241,19 @@ def retry(times, exceptions=(Exception,)):
     return deco
 ```
 
-</details>
+---
 
-### 048. lru_cache fibonacci
+### Q048. lru_cache fibonacci
 
-**Difficulty:** easy · **Slug:** `lru-cache-fib`
+*easy*
 
-**Java trap:** Memoization by hand vs @lru_cache — know both.
-
-**Prompt**
+**Question**
 
 fib(n) with functools.lru_cache. n>=0, fib(0)=0, fib(1)=1.
 
-<details>
-<summary>Solution</summary>
+*Java trap:* Memoization by hand vs @lru_cache — know both.
+
+**Answer**
 
 ```python
 from functools import lru_cache
@@ -1331,21 +1265,20 @@ def fib(n):
     return fib(n - 1) + fib(n - 2)
 ```
 
-</details>
+---
 
-### 049. partial for sort key
+### Q049. partial for sort key
 
-**Difficulty:** easy · **Slug:** `partial-sort-key`
+*easy*
 
-**Java trap:** Comparator.comparing; functools.partial binds args.
-
-**Prompt**
+**Question**
 
 sort_by_field(rows, field) returns rows sorted by dict field ascending,
 using functools.partial or operator.itemgetter (either ok).
 
-<details>
-<summary>Solution</summary>
+*Java trap:* Comparator.comparing; functools.partial binds args.
+
+**Answer**
 
 ```python
 from operator import itemgetter
@@ -1354,15 +1287,13 @@ def sort_by_field(rows, field):
     return sorted(rows, key=itemgetter(field))
 ```
 
-</details>
+---
 
-### 050. singledispatch serializer
+### Q050. singledispatch serializer
 
-**Difficulty:** medium · **Slug:** `singledispatch-jsonish`
+*medium*
 
-**Java trap:** Visitor / overload; singledispatch is the stdlib multimethod.
-
-**Prompt**
+**Question**
 
 to_jsonish(obj):
   None -> None
@@ -1371,8 +1302,9 @@ to_jsonish(obj):
   dict -> {str(k): to_jsonish(v)}
 Use functools.singledispatch.
 
-<details>
-<summary>Solution</summary>
+*Java trap:* Visitor / overload; singledispatch is the stdlib multimethod.
+
+**Answer**
 
 ```python
 from functools import singledispatch
@@ -1402,60 +1334,57 @@ def _(obj):
     return {str(k): to_jsonish(v) for k, v in obj.items()}
 ```
 
-</details>
+---
 
-### 051. Function composition
+### Q051. Function composition
 
-**Difficulty:** easy · **Slug:** `callback-compose`
+*easy*
 
-**Java trap:** Function.andThen; compose(f,g)(x) == f(g(x)).
-
-**Prompt**
+**Question**
 
 compose(f, g) returns a function that computes f(g(x)).
 
-<details>
-<summary>Solution</summary>
+*Java trap:* Function.andThen; compose(f,g)(x) == f(g(x)).
+
+**Answer**
 
 ```python
 def compose(f, g):
     return lambda x: f(g(x))
 ```
 
-</details>
+---
 
-### 052. map/filter/reduce pipeline
+### Q052. map/filter/reduce pipeline
 
-**Difficulty:** easy · **Slug:** `map-filter-reduce`
+*easy*
 
-**Java trap:** Streams map/filter/reduce — know Python equivalents and when list comps win.
-
-**Prompt**
+**Question**
 
 sum_squares_of_odds(xs) via filter/map/sum (or reduce). Odds only, square, sum.
 
-<details>
-<summary>Solution</summary>
+*Java trap:* Streams map/filter/reduce — know Python equivalents and when list comps win.
+
+**Answer**
 
 ```python
 def sum_squares_of_odds(xs):
     return sum(map(lambda x: x * x, filter(lambda x: x % 2 == 1, xs)))
 ```
 
-</details>
+---
 
-### 053. Count calls decorator
+### Q053. Count calls decorator
 
-**Difficulty:** easy · **Slug:** `decorator-count-calls`
+*easy*
 
-**Java trap:** Simple decorator state on wrapper attributes.
-
-**Prompt**
+**Question**
 
 count_calls(fn) adds .calls attribute starting at 0, increments each invocation.
 
-<details>
-<summary>Solution</summary>
+*Java trap:* Simple decorator state on wrapper attributes.
+
+**Answer**
 
 ```python
 from functools import wraps
@@ -1469,22 +1398,21 @@ def count_calls(fn):
     return wrapper
 ```
 
-</details>
+---
 
-### 054. cached_property style
+### Q054. cached_property style
 
-**Difficulty:** medium · **Slug:** `cache-method-per-instance`
+*medium*
 
-**Java trap:** Lazy init fields; functools.cached_property is the modern answer.
-
-**Prompt**
+**Question**
 
 class Loader with expensive() method that should compute once per instance.
 Use functools.cached_property. expensive returns len(self.data) * 2 and
 increments self.hits each real computation.
 
-<details>
-<summary>Solution</summary>
+*Java trap:* Lazy init fields; functools.cached_property is the modern answer.
+
+**Answer**
 
 ```python
 from functools import cached_property
@@ -1500,22 +1428,21 @@ class Loader:
         return len(self.data) * 2
 ```
 
-</details>
+---
 
 ## 05 — Collections mastery
 
-### 055. Anagram check with Counter
+### Q055. Anagram check with Counter
 
-**Difficulty:** easy · **Slug:** `counter-anagram`
+*easy*
 
-**Java trap:** HashMap frequency tables; Counter is the idiom.
-
-**Prompt**
+**Question**
 
 are_anagrams(a, b) ignoring spaces and case.
 
-<details>
-<summary>Solution</summary>
+*Java trap:* HashMap frequency tables; Counter is the idiom.
+
+**Answer**
 
 ```python
 from collections import Counter
@@ -1525,20 +1452,19 @@ def are_anagrams(a, b):
     return norm(a) == norm(b)
 ```
 
-</details>
+---
 
-### 056. Adjacency list with defaultdict
+### Q056. Adjacency list with defaultdict
 
-**Difficulty:** easy · **Slug:** `defaultdict-graph`
+*easy*
 
-**Java trap:** computeIfAbsent; defaultdict(list) is cleaner.
-
-**Prompt**
+**Question**
 
 build_graph(edges) where edges is list of (u,v) undirected → dict node->sorted neighbors.
 
-<details>
-<summary>Solution</summary>
+*Java trap:* computeIfAbsent; defaultdict(list) is cleaner.
+
+**Answer**
 
 ```python
 from collections import defaultdict
@@ -1551,20 +1477,19 @@ def build_graph(edges):
     return {k: sorted(vs) for k, vs in g.items()}
 ```
 
-</details>
+---
 
-### 057. Palindrome with deque
+### Q057. Palindrome with deque
 
-**Difficulty:** easy · **Slug:** `deque-palindrome`
+*easy*
 
-**Java trap:** ArrayDeque; collections.deque for O(1) both ends.
-
-**Prompt**
+**Question**
 
 is_palindrome(s) alphanumeric only, case-insensitive, using deque.
 
-<details>
-<summary>Solution</summary>
+*Java trap:* ArrayDeque; collections.deque for O(1) both ends.
+
+**Answer**
 
 ```python
 from collections import deque
@@ -1577,20 +1502,19 @@ def is_palindrome(s):
     return True
 ```
 
-</details>
+---
 
-### 058. Top-k with heapq
+### Q058. Top-k with heapq
 
-**Difficulty:** medium · **Slug:** `heap-topk`
+*medium*
 
-**Java trap:** PriorityQueue; heapq.nlargest is idiomatic.
-
-**Prompt**
+**Question**
 
 topk(xs, k) returns k largest sorted descending. k may exceed len.
 
-<details>
-<summary>Solution</summary>
+*Java trap:* PriorityQueue; heapq.nlargest is idiomatic.
+
+**Answer**
 
 ```python
 import heapq
@@ -1599,20 +1523,19 @@ def topk(xs, k):
     return heapq.nlargest(k, xs)
 ```
 
-</details>
+---
 
-### 059. Merge k sorted lists
+### Q059. Merge k sorted lists
 
-**Difficulty:** medium · **Slug:** `heap-merge-k`
+*medium*
 
-**Java trap:** heapq.merge lazily merges sorted inputs.
-
-**Prompt**
+**Question**
 
 merge_sorted(list_of_sorted_lists) -> one sorted list.
 
-<details>
-<summary>Solution</summary>
+*Java trap:* heapq.merge lazily merges sorted inputs.
+
+**Answer**
 
 ```python
 import heapq
@@ -1621,21 +1544,20 @@ def merge_sorted(lists):
     return list(heapq.merge(*lists))
 ```
 
-</details>
+---
 
-### 060. Grade bands with bisect
+### Q060. Grade bands with bisect
 
-**Difficulty:** medium · **Slug:** `bisect-grade`
+*medium*
 
-**Java trap:** binarySearch; bisect keeps sorted insertion points.
-
-**Prompt**
+**Question**
 
 grade(score) with breakpoints [60, 70, 80, 90] -> labels
 ['F','D','C','B','A'] using bisect.
 
-<details>
-<summary>Solution</summary>
+*Java trap:* binarySearch; bisect keeps sorted insertion points.
+
+**Answer**
 
 ```python
 import bisect
@@ -1646,20 +1568,19 @@ def grade(score):
     return labels[bisect.bisect(breakpoints, score)]
 ```
 
-</details>
+---
 
-### 061. namedtuple records
+### Q061. namedtuple records
 
-**Difficulty:** easy · **Slug:** `namedtuple-row`
+*easy*
 
-**Java trap:** records; namedtuple is lightweight immutable row type.
-
-**Prompt**
+**Question**
 
 make_trade(symbol, qty, price) returns a namedtuple Trade with .notional = qty*price property via method.
 
-<details>
-<summary>Solution</summary>
+*Java trap:* records; namedtuple is lightweight immutable row type.
+
+**Answer**
 
 ```python
 from collections import namedtuple
@@ -1673,21 +1594,20 @@ def make_trade(symbol, qty, price):
     return Trade(symbol, qty, price)
 ```
 
-</details>
+---
 
-### 062. Deep merge dicts
+### Q062. Deep merge dicts
 
-**Difficulty:** medium · **Slug:** `dict-merge-deep`
+*medium*
 
-**Java trap:** Nested config overlays — common backend task.
-
-**Prompt**
+**Question**
 
 deep_merge(a, b) recursively merges dicts (b wins on conflicts).
 Non-dict values are replaced. Do not mutate inputs.
 
-<details>
-<summary>Solution</summary>
+*Java trap:* Nested config overlays — common backend task.
+
+**Answer**
 
 ```python
 def deep_merge(a, b):
@@ -1700,20 +1620,19 @@ def deep_merge(a, b):
     return out
 ```
 
-</details>
+---
 
-### 063. Set algebra for tags
+### Q063. Set algebra for tags
 
-**Difficulty:** easy · **Slug:** `set-ops-index`
+*easy*
 
-**Java trap:** retainAll/removeAll; Python set operators are readable.
-
-**Prompt**
+**Question**
 
 tag_report(required, have) -> dict with missing, extra, ok (bool all required present).
 
-<details>
-<summary>Solution</summary>
+*Java trap:* retainAll/removeAll; Python set operators are readable.
+
+**Answer**
 
 ```python
 def tag_report(required, have):
@@ -1723,42 +1642,40 @@ def tag_report(required, have):
     return {'missing': missing, 'extra': extra, 'ok': not missing}
 ```
 
-</details>
+---
 
-### 064. Stable multi-key sort
+### Q064. Stable multi-key sort
 
-**Difficulty:** medium · **Slug:** `sort-stable-multi`
+*medium*
 
-**Java trap:** Python sort is stable — sort by secondary then primary.
-
-**Prompt**
+**Question**
 
 sort_people(people): each is dict with name, dept, age.
 Sort by dept asc, then age asc, then name asc. Use stable sorts or a tuple key.
 
-<details>
-<summary>Solution</summary>
+*Java trap:* Python sort is stable — sort by secondary then primary.
+
+**Answer**
 
 ```python
 def sort_people(people):
     return sorted(people, key=lambda p: (p['dept'], p['age'], p['name']))
 ```
 
-</details>
+---
 
-### 065. ChainMap layered settings
+### Q065. ChainMap layered settings
 
-**Difficulty:** medium · **Slug:** `chainmap-defaults`
+*medium*
 
-**Java trap:** Layered config without copying — ChainMap.
-
-**Prompt**
+**Question**
 
 resolve(key, overlays) where overlays is a list of dicts from highest to lowest priority.
 Return first found value or raise KeyError. Use ChainMap.
 
-<details>
-<summary>Solution</summary>
+*Java trap:* Layered config without copying — ChainMap.
+
+**Answer**
 
 ```python
 from collections import ChainMap
@@ -1767,20 +1684,19 @@ def resolve(key, overlays):
     return ChainMap(*overlays)[key]
 ```
 
-</details>
+---
 
-### 066. Mode via most_common
+### Q066. Mode via most_common
 
-**Difficulty:** easy · **Slug:** `counter-most-common`
+*easy*
 
-**Java trap:** Frequency mode; Counter.most_common(1).
-
-**Prompt**
+**Question**
 
 mode(xs) returns the most common element. Tie-break: smallest element.
 
-<details>
-<summary>Solution</summary>
+*Java trap:* Frequency mode; Counter.most_common(1).
+
+**Answer**
 
 ```python
 from collections import Counter
@@ -1791,20 +1707,19 @@ def mode(xs):
     return min(k for k, v in counts.items() if v == best)
 ```
 
-</details>
+---
 
-### 067. Rolling log with maxlen
+### Q067. Rolling log with maxlen
 
-**Difficulty:** easy · **Slug:** `deque-maxlen-log`
+*easy*
 
-**Java trap:** Ring buffer; deque(maxlen=n).
-
-**Prompt**
+**Question**
 
 RollingLog(n) with .add(item) and .items() list oldest→newest, capacity n.
 
-<details>
-<summary>Solution</summary>
+*Java trap:* Ring buffer; deque(maxlen=n).
+
+**Answer**
 
 ```python
 from collections import deque
@@ -1820,20 +1735,19 @@ class RollingLog:
         return list(self._q)
 ```
 
-</details>
+---
 
-### 068. Inverted index
+### Q068. Inverted index
 
-**Difficulty:** medium · **Slug:** `invert-index`
+*medium*
 
-**Java trap:** Search indexing micro-exercise — defaultdict(set).
-
-**Prompt**
+**Question**
 
 invert(docs: dict[id, list[str]]) -> dict[term, sorted list of ids].
 
-<details>
-<summary>Solution</summary>
+*Java trap:* Search indexing micro-exercise — defaultdict(set).
+
+**Answer**
 
 ```python
 from collections import defaultdict
@@ -1846,42 +1760,40 @@ def invert(docs):
     return {t: sorted(ids) for t, ids in idx.items()}
 ```
 
-</details>
+---
 
-### 069. Transpose rows with zip
+### Q069. Transpose rows with zip
 
-**Difficulty:** easy · **Slug:** `transpose-rows`
+*easy*
 
-**Java trap:** zip(*matrix) transposition trick.
-
-**Prompt**
+**Question**
 
 transpose(matrix) for rectangular list-of-lists.
 
-<details>
-<summary>Solution</summary>
+*Java trap:* zip(*matrix) transposition trick.
+
+**Answer**
 
 ```python
 def transpose(matrix):
     return [list(row) for row in zip(*matrix)]
 ```
 
-</details>
+---
 
 ## 06 — Algorithms in Pythonic style
 
-### 070. Two-sum indices
+### Q070. Two-sum indices
 
-**Difficulty:** easy · **Slug:** `two-sum-indices`
+*easy*
 
-**Java trap:** HashMap one-pass; dict is the Python HashMap.
-
-**Prompt**
+**Question**
 
 two_sum(nums, target) -> tuple of two indices (i<j) or None.
 
-<details>
-<summary>Solution</summary>
+*Java trap:* HashMap one-pass; dict is the Python HashMap.
+
+**Answer**
 
 ```python
 def two_sum(nums, target):
@@ -1894,20 +1806,19 @@ def two_sum(nums, target):
     return None
 ```
 
-</details>
+---
 
-### 071. Max sum subarray of size k
+### Q071. Max sum subarray of size k
 
-**Difficulty:** easy · **Slug:** `sliding-window-max-sum`
+*easy*
 
-**Java trap:** Classic sliding window — show O(n) not O(nk).
-
-**Prompt**
+**Question**
 
 max_sum_k(xs, k) maximum sum of any contiguous subarray of length k. Assume len>=k>=1.
 
-<details>
-<summary>Solution</summary>
+*Java trap:* Classic sliding window — show O(n) not O(nk).
+
+**Answer**
 
 ```python
 def max_sum_k(xs, k):
@@ -1920,20 +1831,19 @@ def max_sum_k(xs, k):
     return best
 ```
 
-</details>
+---
 
-### 072. Prefix sums range query
+### Q072. Prefix sums range query
 
-**Difficulty:** easy · **Slug:** `prefix-range-sum`
+*easy*
 
-**Java trap:** Prefetch prefix array; inclusive indices.
-
-**Prompt**
+**Question**
 
 class RangeSum(xs) with .sum(i, j) inclusive in O(1).
 
-<details>
-<summary>Solution</summary>
+*Java trap:* Prefetch prefix array; inclusive indices.
+
+**Answer**
 
 ```python
 class RangeSum:
@@ -1946,20 +1856,19 @@ class RangeSum:
         return self.pref[j + 1] - self.pref[i]
 ```
 
-</details>
+---
 
-### 073. BFS shortest path length
+### Q073. BFS shortest path length
 
-**Difficulty:** medium · **Slug:** `bfs-shortest`
+*medium*
 
-**Java trap:** Queue + visited; use collections.deque.
-
-**Prompt**
+**Question**
 
 shortest(graph, start, goal) unweighted adjacency dict → fewest edges or -1.
 
-<details>
-<summary>Solution</summary>
+*Java trap:* Queue + visited; use collections.deque.
+
+**Answer**
 
 ```python
 from collections import deque
@@ -1981,20 +1890,19 @@ def shortest(graph, start, goal):
     return -1
 ```
 
-</details>
+---
 
-### 074. Topological sort Kahn
+### Q074. Topological sort Kahn
 
-**Difficulty:** medium · **Slug:** `topo-sort`
+*medium*
 
-**Java trap:** Kahn's algorithm with indegree + deque.
-
-**Prompt**
+**Question**
 
 topo(nodes, edges) -> list order or None if cycle. edges list of (u,v) meaning u→v.
 
-<details>
-<summary>Solution</summary>
+*Java trap:* Kahn's algorithm with indegree + deque.
+
+**Answer**
 
 ```python
 from collections import defaultdict, deque
@@ -2017,20 +1925,19 @@ def topo(nodes, edges):
     return order if len(order) == len(nodes) else None
 ```
 
-</details>
+---
 
-### 075. Union-Find / Disjoint Set
+### Q075. Union-Find / Disjoint Set
 
-**Difficulty:** medium · **Slug:** `union-find`
+*medium*
 
-**Java trap:** Path compression + union by rank — say it out loud.
-
-**Prompt**
+**Question**
 
 DSU class with find/union/connected. union returns False if already connected.
 
-<details>
-<summary>Solution</summary>
+*Java trap:* Path compression + union by rank — say it out loud.
+
+**Answer**
 
 ```python
 class DSU:
@@ -2059,20 +1966,19 @@ class DSU:
         return self.find(a) == self.find(b)
 ```
 
-</details>
+---
 
-### 076. Bisect leftmost boundary
+### Q076. Bisect leftmost boundary
 
-**Difficulty:** medium · **Slug:** `binary-search-first`
+*medium*
 
-**Java trap:** Lower bound; bisect_left or hand-rolled.
-
-**Prompt**
+**Question**
 
 first_true(lo, hi, pred) find smallest x in [lo, hi) where pred(x) is True, else hi.
 
-<details>
-<summary>Solution</summary>
+*Java trap:* Lower bound; bisect_left or hand-rolled.
+
+**Answer**
 
 ```python
 def first_true(lo, hi, pred):
@@ -2085,20 +1991,19 @@ def first_true(lo, hi, pred):
     return lo
 ```
 
-</details>
+---
 
-### 077. LRU cache implementation
+### Q077. LRU cache implementation
 
-**Difficulty:** hard · **Slug:** `lru-cache-impl`
+*hard*
 
-**Java trap:** LinkedHashMap; Python OrderedDict move_to_end or dict + order.
-
-**Prompt**
+**Question**
 
 LRUCache(capacity) with get/put. get misses return -1. Evict least recently used.
 
-<details>
-<summary>Solution</summary>
+*Java trap:* LinkedHashMap; Python OrderedDict move_to_end or dict + order.
+
+**Answer**
 
 ```python
 from collections import OrderedDict
@@ -2122,20 +2027,19 @@ class LRUCache:
             self.data.popitem(last=False)
 ```
 
-</details>
+---
 
-### 078. Merge intervals
+### Q078. Merge intervals
 
-**Difficulty:** medium · **Slug:** `interval-merge`
+*medium*
 
-**Java trap:** Sort then sweep — staple interview.
-
-**Prompt**
+**Question**
 
 merge_intervals(intervals) list of [start,end] → merged sorted.
 
-<details>
-<summary>Solution</summary>
+*Java trap:* Sort then sweep — staple interview.
+
+**Answer**
 
 ```python
 def merge_intervals(intervals):
@@ -2151,20 +2055,19 @@ def merge_intervals(intervals):
     return out
 ```
 
-</details>
+---
 
-### 079. Trie insert/search/startswith
+### Q079. Trie insert/search/startswith
 
-**Difficulty:** medium · **Slug:** `trie-prefix`
+*medium*
 
-**Java trap:** Nested dicts beat class-heavy Java tries in interviews.
-
-**Prompt**
+**Question**
 
 Trie with insert/search/starts_with.
 
-<details>
-<summary>Solution</summary>
+*Java trap:* Nested dicts beat class-heavy Java tries in interviews.
+
+**Answer**
 
 ```python
 class Trie:
@@ -2194,20 +2097,19 @@ class Trie:
         return True
 ```
 
-</details>
+---
 
-### 080. Dijkstra with heapq
+### Q080. Dijkstra with heapq
 
-**Difficulty:** hard · **Slug:** `dijkstra`
+*hard*
 
-**Java trap:** PriorityQueue + dist map; heapq with (dist, node).
-
-**Prompt**
+**Question**
 
 dijkstra(graph, start) weighted adj dict node->{nbr:w} → dist dict.
 
-<details>
-<summary>Solution</summary>
+*Java trap:* PriorityQueue + dist map; heapq with (dist, node).
+
+**Answer**
 
 ```python
 import heapq
@@ -2228,22 +2130,21 @@ def dijkstra(graph, start):
     return dist
 ```
 
-</details>
+---
 
-### 081. Serialize / deserialize binary tree
+### Q081. Serialize / deserialize binary tree
 
-**Difficulty:** hard · **Slug:** `serialize-tree`
+*hard*
 
-**Java trap:** LeetCode-style; use None markers and BFS or preorder.
-
-**Prompt**
+**Question**
 
 Node(val, left=None, right=None).
 serialize(root)->str and deserialize(s)->root. Round-trip must work.
 Use '#' for null and commas.
 
-<details>
-<summary>Solution</summary>
+*Java trap:* LeetCode-style; use None markers and BFS or preorder.
+
+**Answer**
 
 ```python
 class Node:
@@ -2277,20 +2178,19 @@ def deserialize(data):
     return dfs()
 ```
 
-</details>
+---
 
-### 082. Kadane max subarray
+### Q082. Kadane max subarray
 
-**Difficulty:** easy · **Slug:** `kadane`
+*easy*
 
-**Java trap:** Classic DP; keep it tight.
-
-**Prompt**
+**Question**
 
 max_subarray(nums) non-empty → maximum contiguous sum.
 
-<details>
-<summary>Solution</summary>
+*Java trap:* Classic DP; keep it tight.
+
+**Answer**
 
 ```python
 def max_subarray(nums):
@@ -2301,20 +2201,19 @@ def max_subarray(nums):
     return best
 ```
 
-</details>
+---
 
-### 083. XOR single number
+### Q083. XOR single number
 
-**Difficulty:** easy · **Slug:** `bit-single-number`
+*easy*
 
-**Java trap:** Bit tricks transfer 1:1 — still ask XOR identity.
-
-**Prompt**
+**Question**
 
 single_number(nums) every element appears twice except one.
 
-<details>
-<summary>Solution</summary>
+*Java trap:* Bit tricks transfer 1:1 — still ask XOR identity.
+
+**Answer**
 
 ```python
 from functools import reduce
@@ -2324,20 +2223,19 @@ def single_number(nums):
     return reduce(operator.xor, nums, 0)
 ```
 
-</details>
+---
 
-### 084. Coin change fewest coins
+### Q084. Coin change fewest coins
 
-**Difficulty:** medium · **Slug:** `dp-coin-change`
+*medium*
 
-**Java trap:** Bottom-up DP array; use math.inf.
-
-**Prompt**
+**Question**
 
 coin_change(coins, amount) fewest coins or -1.
 
-<details>
-<summary>Solution</summary>
+*Java trap:* Bottom-up DP array; use math.inf.
+
+**Answer**
 
 ```python
 def coin_change(coins, amount):
@@ -2350,22 +2248,21 @@ def coin_change(coins, amount):
     return -1 if dp[amount] == INF else dp[amount]
 ```
 
-</details>
+---
 
 ## 07 — Concurrency & asyncio
 
-### 085. Thread-safe counter
+### Q085. Thread-safe counter
 
-**Difficulty:** medium · **Slug:** `thread-safe-counter`
+*medium*
 
-**Java trap:** synchronized / AtomicInteger; threading.Lock.
-
-**Prompt**
+**Question**
 
 SafeCounter with .inc() and .value using a Lock.
 
-<details>
-<summary>Solution</summary>
+*Java trap:* synchronized / AtomicInteger; threading.Lock.
+
+**Answer**
 
 ```python
 import threading
@@ -2385,22 +2282,21 @@ class SafeCounter:
             return self._n
 ```
 
-</details>
+---
 
-### 086. Producer-consumer with Queue
+### Q086. Producer-consumer with Queue
 
-**Difficulty:** medium · **Slug:** `bounded-queue-prodcon`
+*medium*
 
-**Java trap:** BlockingQueue; queue.Queue is the stdlib answer.
-
-**Prompt**
+**Question**
 
 run_pipeline(items, workers, handler) fans out items via Queue,
 workers call handler(item), return list of results in completion-agnostic
 sorted order by item for determinism. Use queue.Queue and threads.
 
-<details>
-<summary>Solution</summary>
+*Java trap:* BlockingQueue; queue.Queue is the stdlib answer.
+
+**Answer**
 
 ```python
 import queue
@@ -2434,20 +2330,19 @@ def run_pipeline(items, workers, handler):
     return sorted(results)
 ```
 
-</details>
+---
 
-### 087. ThreadPoolExecutor map
+### Q087. ThreadPoolExecutor map
 
-**Difficulty:** easy · **Slug:** `concurrent-futures-map`
+*easy*
 
-**Java trap:** ExecutorService; concurrent.futures is the modern API.
-
-**Prompt**
+**Question**
 
 parallel_square(xs) using ThreadPoolExecutor.map → list of squares.
 
-<details>
-<summary>Solution</summary>
+*Java trap:* ExecutorService; concurrent.futures is the modern API.
+
+**Answer**
 
 ```python
 from concurrent.futures import ThreadPoolExecutor
@@ -2457,21 +2352,20 @@ def parallel_square(xs):
         return list(ex.map(lambda x: x * x, xs))
 ```
 
-</details>
+---
 
-### 088. asyncio.gather fan-out
+### Q088. asyncio.gather fan-out
 
-**Difficulty:** medium · **Slug:** `asyncio-gather`
+*medium*
 
-**Java trap:** CompletableFuture.allOf; asyncio.gather.
-
-**Prompt**
+**Question**
 
 async def parallel_fetch(ids, fetch_coro) -> list results in same order.
 fetch_coro(id) is an async callable. Use asyncio.gather.
 
-<details>
-<summary>Solution</summary>
+*Java trap:* CompletableFuture.allOf; asyncio.gather.
+
+**Answer**
 
 ```python
 import asyncio
@@ -2480,20 +2374,19 @@ async def parallel_fetch(ids, fetch_coro):
     return list(await asyncio.gather(*(fetch_coro(i) for i in ids)))
 ```
 
-</details>
+---
 
-### 089. asyncio timeout wrapper
+### Q089. asyncio timeout wrapper
 
-**Difficulty:** medium · **Slug:** `asyncio-timeout`
+*medium*
 
-**Java trap:** orTimeout; asyncio.wait_for / timeout context.
-
-**Prompt**
+**Question**
 
 async with_timeout(coro, seconds) returns result or raises TimeoutError.
 
-<details>
-<summary>Solution</summary>
+*Java trap:* orTimeout; asyncio.wait_for / timeout context.
+
+**Answer**
 
 ```python
 import asyncio
@@ -2502,21 +2395,20 @@ async def with_timeout(coro, seconds):
     return await asyncio.wait_for(coro, timeout=seconds)
 ```
 
-</details>
+---
 
-### 090. Semaphore rate limit
+### Q090. Semaphore rate limit
 
-**Difficulty:** medium · **Slug:** `asyncio-semaphore`
+*medium*
 
-**Java trap:** Limit concurrency for outbound API calls.
-
-**Prompt**
+**Question**
 
 async map_limited(xs, coro_fn, limit) runs at most limit tasks at once,
 preserves order of results.
 
-<details>
-<summary>Solution</summary>
+*Java trap:* Limit concurrency for outbound API calls.
+
+**Answer**
 
 ```python
 import asyncio
@@ -2529,21 +2421,20 @@ async def map_limited(xs, coro_fn, limit):
     return list(await asyncio.gather(*(run(x) for x in xs)))
 ```
 
-</details>
+---
 
-### 091. asyncio.Queue workers
+### Q091. asyncio.Queue workers
 
-**Difficulty:** hard · **Slug:** `asyncio-queue-workers`
+*hard*
 
-**Java trap:** Async worker pool draining a queue until sentinel/join.
-
-**Prompt**
+**Question**
 
 async process(items, worker_count, handler) — handler is async,
 return list of handler results sorted. Use asyncio.Queue.
 
-<details>
-<summary>Solution</summary>
+*Java trap:* Async worker pool draining a queue until sentinel/join.
+
+**Answer**
 
 ```python
 import asyncio
@@ -2569,20 +2460,19 @@ async def process(items, worker_count, handler):
     return sorted(results)
 ```
 
-</details>
+---
 
-### 092. Process pool for CPU work
+### Q092. Process pool for CPU work
 
-**Difficulty:** medium · **Slug:** `mp-cpu-bound`
+*medium*
 
-**Java trap:** GIL: threads won't help CPU-bound pure Python — use processes.
-
-**Prompt**
+**Question**
 
 cpu_map(xs) squares via ProcessPoolExecutor. Explain GIL in comment.
 
-<details>
-<summary>Solution</summary>
+*Java trap:* GIL: threads won't help CPU-bound pure Python — use processes.
+
+**Answer**
 
 ```python
 from concurrent.futures import ProcessPoolExecutor
@@ -2599,15 +2489,13 @@ def cpu_map(xs):
         return list(ex.map(_sq, xs))
 ```
 
-</details>
+---
 
-### 093. threading.Event handoff
+### Q093. threading.Event handoff
 
-**Difficulty:** easy · **Slug:** `event-wait`
+*easy*
 
-**Java trap:** CountDownLatch-ish; Event.set/wait.
-
-**Prompt**
+**Question**
 
 handoff(prepare, consume): start a thread that waits on Event until
 prepare() returns a value, sets it into a box, then Event.set();
@@ -2618,8 +2506,9 @@ wait_for_flag(work) starts a daemon thread that blocks on Event until
 you call the returned release() function; work() then runs; return result via shared box.
 API: starter = Gate(); thread runs starter.wait_then(work); later starter.go(); join get result.
 
-<details>
-<summary>Solution</summary>
+*Java trap:* CountDownLatch-ish; Event.set/wait.
+
+**Answer**
 
 ```python
 import threading
@@ -2646,21 +2535,20 @@ class Gate:
         return self.result
 ```
 
-</details>
+---
 
-### 094. TaskGroup structured concurrency
+### Q094. TaskGroup structured concurrency
 
-**Difficulty:** medium · **Slug:** `asyncio-taskgroup`
+*medium*
 
-**Java trap:** Structured concurrency — TaskGroup cancels siblings on failure (3.11+).
-
-**Prompt**
+**Question**
 
 async gather_tg(coros) runs coroutines in asyncio.TaskGroup and returns
 list of results in input order. If TaskGroup unavailable, fall back to gather.
 
-<details>
-<summary>Solution</summary>
+*Java trap:* Structured concurrency — TaskGroup cancels siblings on failure (3.11+).
+
+**Answer**
 
 ```python
 import asyncio
@@ -2678,22 +2566,21 @@ async def gather_tg(coros):
     return list(await asyncio.gather(*coros))
 ```
 
-</details>
+---
 
-### 095. RLock reentrancy
+### Q095. RLock reentrancy
 
-**Difficulty:** easy · **Slug:** `rlock-reentrant`
+*easy*
 
-**Java trap:** ReentrantLock; threading.RLock allows same-thread reentry.
-
-**Prompt**
+**Question**
 
 class Bank: withdraw uses helper that also needs the lock.
 Implement transfer-safe balance with RLock; method .withdraw(n) and internal
 ._apply(n) both take the lock.
 
-<details>
-<summary>Solution</summary>
+*Java trap:* ReentrantLock; threading.RLock allows same-thread reentry.
+
+**Answer**
 
 ```python
 import threading
@@ -2714,20 +2601,19 @@ class Bank:
             self._apply(-n)
 ```
 
-</details>
+---
 
-### 096. Choose pool: IO vs CPU
+### Q096. Choose pool: IO vs CPU
 
-**Difficulty:** easy · **Slug:** `gil-explanation-fn`
+*easy*
 
-**Java trap:** Interview oral → code: return 'thread'|'process' for workload type.
-
-**Prompt**
+**Question**
 
 choose_pool(kind) where kind is 'io' or 'cpu' → 'thread' or 'process'.
 
-<details>
-<summary>Solution</summary>
+*Java trap:* Interview oral → code: return 'thread'|'process' for workload type.
+
+**Answer**
 
 ```python
 def choose_pool(kind):
@@ -2738,43 +2624,41 @@ def choose_pool(kind):
     raise ValueError(kind)
 ```
 
-</details>
+---
 
 ## 08 — Backend muscle
 
-### 097. Exponential backoff schedule
+### Q097. Exponential backoff schedule
 
-**Difficulty:** easy · **Slug:** `retry-backoff`
+*easy*
 
-**Java trap:** Resilience4j; generate sleep schedule.
-
-**Prompt**
+**Question**
 
 backoff_schedule(retries, base=0.1, factor=2) -> list of sleeps length retries.
 
-<details>
-<summary>Solution</summary>
+*Java trap:* Resilience4j; generate sleep schedule.
+
+**Answer**
 
 ```python
 def backoff_schedule(retries, base=0.1, factor=2):
     return [base * (factor ** i) for i in range(retries)]
 ```
 
-</details>
+---
 
-### 098. Token bucket rate limiter
+### Q098. Token bucket rate limiter
 
-**Difficulty:** hard · **Slug:** `token-bucket`
+*hard*
 
-**Java trap:** Rate limiting algorithm every backend interview loves.
-
-**Prompt**
+**Question**
 
 TokenBucket(rate, capacity) with allow(tokens=1) -> bool.
 Use time.monotonic. Refill continuously based on elapsed time.
 
-<details>
-<summary>Solution</summary>
+*Java trap:* Rate limiting algorithm every backend interview loves.
+
+**Answer**
 
 ```python
 import time
@@ -2797,23 +2681,22 @@ class TokenBucket:
         return False
 ```
 
-</details>
+---
 
-### 099. Circuit breaker
+### Q099. Circuit breaker
 
-**Difficulty:** hard · **Slug:** `circuit-breaker`
+*hard*
 
-**Java trap:** Closed/Open/Half-Open states — implement a minimal version.
-
-**Prompt**
+**Question**
 
 CircuitBreaker(fail_max, reset_timeout) wraps calls:
   call(fn, *args, **kwargs)
 After fail_max consecutive failures, open and reject with CircuitOpenError
 until reset_timeout seconds, then allow one trial (half-open).
 
-<details>
-<summary>Solution</summary>
+*Java trap:* Closed/Open/Half-Open states — implement a minimal version.
+
+**Answer**
 
 ```python
 import time
@@ -2845,21 +2728,20 @@ class CircuitBreaker:
         return result
 ```
 
-</details>
+---
 
-### 100. Cursor pagination iterator
+### Q100. Cursor pagination iterator
 
-**Difficulty:** medium · **Slug:** `paginate-iterator`
+*medium*
 
-**Java trap:** Lazy page fetching — generator over API pages.
-
-**Prompt**
+**Question**
 
 iterate_pages(fetch_page) where fetch_page(cursor) -> (items:list, next_cursor|None)
 First cursor is None. Yield items one by one.
 
-<details>
-<summary>Solution</summary>
+*Java trap:* Lazy page fetching — generator over API pages.
+
+**Answer**
 
 ```python
 def iterate_pages(fetch_page):
@@ -2871,22 +2753,21 @@ def iterate_pages(fetch_page):
             return
 ```
 
-</details>
+---
 
-### 101. Onion middleware chain
+### Q101. Onion middleware chain
 
-**Difficulty:** medium · **Slug:** `middleware-chain`
+*medium*
 
-**Java trap:** Servlet filters / Express middleware — compose onion.
-
-**Prompt**
+**Question**
 
 apply_middleware(handler, middlewares):
 each middleware is (request, call_next) -> response.
 First middleware is outermost. Return final response function(request).
 
-<details>
-<summary>Solution</summary>
+*Java trap:* Servlet filters / Express middleware — compose onion.
+
+**Answer**
 
 ```python
 def apply_middleware(handler, middlewares):
@@ -2898,21 +2779,20 @@ def apply_middleware(handler, middlewares):
     return call
 ```
 
-</details>
+---
 
-### 102. Idempotency key store
+### Q102. Idempotency key store
 
-**Difficulty:** medium · **Slug:** `idempotency-cache`
+*medium*
 
-**Java trap:** Payment APIs — store response by Idempotency-Key.
-
-**Prompt**
+**Question**
 
 IdempotencyStore: begin(key) -> 'new'|'inflight'|'done'
 complete(key, result); get(key)->result; fail(key) clears inflight.
 
-<details>
-<summary>Solution</summary>
+*Java trap:* Payment APIs — store response by Idempotency-Key.
+
+**Answer**
 
 ```python
 class IdempotencyStore:
@@ -2942,22 +2822,21 @@ class IdempotencyStore:
             del self._state[key]
 ```
 
-</details>
+---
 
-### 103. Env config with coercion
+### Q103. Env config with coercion
 
-**Difficulty:** easy · **Slug:** `env-config`
+*easy*
 
-**Java trap:** @Value / Typesafe config — parse env with defaults.
-
-**Prompt**
+**Question**
 
 get_env(name, default=None, type_=str) reads os.environ.
 type_ in {str,int,float,bool}. bool accepts true/false/1/0 case-insensitive.
 Missing → default; if default is None and missing → KeyError.
 
-<details>
-<summary>Solution</summary>
+*Java trap:* @Value / Typesafe config — parse env with defaults.
+
+**Answer**
 
 ```python
 import os
@@ -2973,40 +2852,38 @@ def get_env(name, default=None, type_=str):
     return type_(raw)
 ```
 
-</details>
+---
 
-### 104. Structured log line
+### Q104. Structured log line
 
-**Difficulty:** easy · **Slug:** `structured-log`
+*easy*
 
-**Java trap:** JSON logs for backends — stable key order optional.
-
-**Prompt**
+**Question**
 
 log_json(level, msg, **fields) returns a dict suitable for json.dumps with keys level,msg + fields.
 
-<details>
-<summary>Solution</summary>
+*Java trap:* JSON logs for backends — stable key order optional.
+
+**Answer**
 
 ```python
 def log_json(level, msg, **fields):
     return {'level': level, 'msg': msg, **fields}
 ```
 
-</details>
+---
 
-### 105. JSONL stream reader
+### Q105. JSONL stream reader
 
-**Difficulty:** medium · **Slug:** `streaming-jsonl`
+*medium*
 
-**Java trap:** Line-delimited JSON — memory-safe streaming parse.
-
-**Prompt**
+**Question**
 
 read_jsonl(text) yields dicts per non-empty line.
 
-<details>
-<summary>Solution</summary>
+*Java trap:* Line-delimited JSON — memory-safe streaming parse.
+
+**Answer**
 
 ```python
 import json
@@ -3018,20 +2895,19 @@ def read_jsonl(text):
             yield json.loads(line)
 ```
 
-</details>
+---
 
-### 106. Tiny DI container
+### Q106. Tiny DI container
 
-**Difficulty:** medium · **Slug:** `dependency-inject`
+*medium*
 
-**Java trap:** Spring-lite: register factory by name, resolve once (singleton).
-
-**Prompt**
+**Question**
 
 Container with register(name, factory) and resolve(name) caching instance.
 
-<details>
-<summary>Solution</summary>
+*Java trap:* Spring-lite: register factory by name, resolve once (singleton).
+
+**Answer**
 
 ```python
 class Container:
@@ -3048,22 +2924,21 @@ class Container:
         return self._instances[name]
 ```
 
-</details>
+---
 
-### 107. ETag conditional GET helper
+### Q107. ETag conditional GET helper
 
-**Difficulty:** easy · **Slug:** `etag-cache`
+*easy*
 
-**Java trap:** HTTP caching semantics — 304 vs body.
-
-**Prompt**
+**Question**
 
 respond(body, request_etag=None) -> (status, etag, body_or_none)
 etag is sha256 hex of body utf-8. If request_etag matches → 304 and body None.
 Else 200 with body.
 
-<details>
-<summary>Solution</summary>
+*Java trap:* HTTP caching semantics — 304 vs body.
+
+**Answer**
 
 ```python
 import hashlib
@@ -3075,21 +2950,20 @@ def respond(body, request_etag=None):
     return 200, etag, body
 ```
 
-</details>
+---
 
-### 108. Hand-rolled schema validation
+### Q108. Hand-rolled schema validation
 
-**Difficulty:** medium · **Slug:** `validate-payload`
+*medium*
 
-**Java trap:** Bean Validation / Pydantic mental model without the library.
-
-**Prompt**
+**Question**
 
 validate(payload, schema) where schema maps field -> type (or (type, required bool)).
 Default required True. Return cleaned dict or raise ValueError with message.
 
-<details>
-<summary>Solution</summary>
+*Java trap:* Bean Validation / Pydantic mental model without the library.
+
+**Answer**
 
 ```python
 def validate(payload, schema):
@@ -3110,20 +2984,19 @@ def validate(payload, schema):
     return out
 ```
 
-</details>
+---
 
-### 109. URL build with query
+### Q109. URL build with query
 
-**Difficulty:** easy · **Slug:** `url-join-query`
+*easy*
 
-**Java trap:** UriBuilder; urllib.parse.urlencode.
-
-**Prompt**
+**Question**
 
 build_url(base, path, query:dict) joins and encodes query. No trailing ? if empty.
 
-<details>
-<summary>Solution</summary>
+*Java trap:* UriBuilder; urllib.parse.urlencode.
+
+**Answer**
 
 ```python
 from urllib.parse import urlencode
@@ -3137,20 +3010,19 @@ def build_url(base, path, query=None):
     return url
 ```
 
-</details>
+---
 
-### 110. Chunked byte upload iterator
+### Q110. Chunked byte upload iterator
 
-**Difficulty:** easy · **Slug:** `chunked-upload`
+*easy*
 
-**Java trap:** Stream file in chunks for uploads.
-
-**Prompt**
+**Question**
 
 read_chunks(data: bytes, size) yields chunks of at most size.
 
-<details>
-<summary>Solution</summary>
+*Java trap:* Stream file in chunks for uploads.
+
+**Answer**
 
 ```python
 def read_chunks(data, size):
@@ -3158,21 +3030,20 @@ def read_chunks(data, size):
         yield data[i:i + size]
 ```
 
-</details>
+---
 
-### 111. HMAC request signature
+### Q111. HMAC request signature
 
-**Difficulty:** medium · **Slug:** `hmac-sign`
+*medium*
 
-**Java trap:** API signing; hmac.compare_digest for safety.
-
-**Prompt**
+**Question**
 
 sign(secret, message) -> hex digest sha256.
 verify(secret, message, signature) -> bool using compare_digest.
 
-<details>
-<summary>Solution</summary>
+*Java trap:* API signing; hmac.compare_digest for safety.
+
+**Answer**
 
 ```python
 import hmac
@@ -3186,22 +3057,21 @@ def verify(secret, message, signature):
     return hmac.compare_digest(expected, signature)
 ```
 
-</details>
+---
 
 ## 09 — AI engineer Python
 
-### 112. Batch prompts for embedding API
+### Q112. Batch prompts for embedding API
 
-**Difficulty:** easy · **Slug:** `batch-prompts`
+*easy*
 
-**Java trap:** Same as batched — AI APIs need batching for throughput.
-
-**Prompt**
+**Question**
 
 batch_texts(texts, n) yield lists size <= n.
 
-<details>
-<summary>Solution</summary>
+*Java trap:* Same as batched — AI APIs need batching for throughput.
+
+**Answer**
 
 ```python
 def batch_texts(texts, n):
@@ -3215,20 +3085,19 @@ def batch_texts(texts, n):
         yield batch
 ```
 
-</details>
+---
 
-### 113. Top-k scored documents
+### Q113. Top-k scored documents
 
-**Difficulty:** easy · **Slug:** `topk-heap-scores`
+*easy*
 
-**Java trap:** Retrieval ranking — heapq.nlargest with key.
-
-**Prompt**
+**Question**
 
 topk_docs(docs, k) docs are (id, score) → k ids by score desc.
 
-<details>
-<summary>Solution</summary>
+*Java trap:* Retrieval ranking — heapq.nlargest with key.
+
+**Answer**
 
 ```python
 import heapq
@@ -3237,20 +3106,19 @@ def topk_docs(docs, k):
     return [doc_id for doc_id, _ in heapq.nlargest(k, docs, key=lambda x: x[1])]
 ```
 
-</details>
+---
 
-### 114. Cosine similarity pure Python
+### Q114. Cosine similarity pure Python
 
-**Difficulty:** medium · **Slug:** `cosine-similarity`
+*medium*
 
-**Java trap:** Know the formula without numpy; mention vectorization later.
-
-**Prompt**
+**Question**
 
 cosine(a, b) for equal-length vectors. Empty → 0.0. Guard zero norms.
 
-<details>
-<summary>Solution</summary>
+*Java trap:* Know the formula without numpy; mention vectorization later.
+
+**Answer**
 
 ```python
 import math
@@ -3266,20 +3134,19 @@ def cosine(a, b):
     return dot / (na * nb)
 ```
 
-</details>
+---
 
-### 115. Numerically stable softmax
+### Q115. Numerically stable softmax
 
-**Difficulty:** medium · **Slug:** `softmax`
+*medium*
 
-**Java trap:** Subtract max before exp — classic ML numerical hygiene.
-
-**Prompt**
+**Question**
 
 softmax(xs) -> list of floats summing ~1.
 
-<details>
-<summary>Solution</summary>
+*Java trap:* Subtract max before exp — classic ML numerical hygiene.
+
+**Answer**
 
 ```python
 import math
@@ -3291,21 +3158,20 @@ def softmax(xs):
     return [e / s for e in exps]
 ```
 
-</details>
+---
 
-### 116. Overlap document chunking
+### Q116. Overlap document chunking
 
-**Difficulty:** medium · **Slug:** `chunk-documents`
+*medium*
 
-**Java trap:** RAG chunking with overlap — interview staple for AI eng.
-
-**Prompt**
+**Question**
 
 chunk_text(text, size, overlap) splits on character boundaries.
 Windows advance by size-overlap. Reject overlap >= size.
 
-<details>
-<summary>Solution</summary>
+*Java trap:* RAG chunking with overlap — interview staple for AI eng.
+
+**Answer**
 
 ```python
 def chunk_text(text, size, overlap):
@@ -3324,21 +3190,20 @@ def chunk_text(text, size, overlap):
     return chunks
 ```
 
-</details>
+---
 
-### 117. Simple BPE-ish vocab encode
+### Q117. Simple BPE-ish vocab encode
 
-**Difficulty:** medium · **Slug:** `tokenize-whitespace`
+*medium*
 
-**Java trap:** Token ids — build vocab from corpus, encode unknown as <unk>.
-
-**Prompt**
+**Question**
 
 build_vocab(texts, min_freq=1) -> dict token->id (sorted tokens, id from 1; 0 reserved unk).
 encode(text, vocab) -> list ids whitespace tokens.
 
-<details>
-<summary>Solution</summary>
+*Java trap:* Token ids — build vocab from corpus, encode unknown as <unk>.
+
+**Answer**
 
 ```python
 from collections import Counter
@@ -3354,41 +3219,39 @@ def encode(text, vocab):
     return [vocab.get(tok, 0) for tok in text.split()]
 ```
 
-</details>
+---
 
-### 118. SSE token stream assembler
+### Q118. SSE token stream assembler
 
-**Difficulty:** medium · **Slug:** `stream-tokens`
+*medium*
 
-**Java trap:** LLM streaming — assemble deltas into final string.
-
-**Prompt**
+**Question**
 
 assemble(deltas) where each delta is a string chunk → final text.
 
-<details>
-<summary>Solution</summary>
+*Java trap:* LLM streaming — assemble deltas into final string.
+
+**Answer**
 
 ```python
 def assemble(deltas):
     return ''.join(deltas)
 ```
 
-</details>
+---
 
-### 119. Safe prompt template
+### Q119. Safe prompt template
 
-**Difficulty:** easy · **Slug:** `prompt-template`
+*easy*
 
-**Java trap:** str.format with escaped braces for JSON examples.
-
-**Prompt**
+**Question**
 
 render(template, **vars) uses str.format_map.
 Provide format_map that leaves missing keys as '{key}'.
 
-<details>
-<summary>Solution</summary>
+*Java trap:* str.format with escaped braces for JSON examples.
+
+**Answer**
 
 ```python
 class _Safe(dict):
@@ -3399,21 +3262,20 @@ def render(template, **vars):
     return template.format_map(_Safe(**vars))
 ```
 
-</details>
+---
 
-### 120. Tiny eval harness
+### Q120. Tiny eval harness
 
-**Difficulty:** medium · **Slug:** `eval-harness`
+*medium*
 
-**Java trap:** AI eng interviews: accuracy over cases with predicate.
-
-**Prompt**
+**Question**
 
 evaluate(cases, predict) cases: list of (input, expected).
 predict(input)->output. Return dict accuracy, total, correct.
 
-<details>
-<summary>Solution</summary>
+*Java trap:* AI eng interviews: accuracy over cases with predicate.
+
+**Answer**
 
 ```python
 def evaluate(cases, predict):
@@ -3422,22 +3284,21 @@ def evaluate(cases, predict):
     return {'correct': correct, 'total': total, 'accuracy': correct / total if total else 0.0}
 ```
 
-</details>
+---
 
-### 121. Rate-limited LLM client stub
+### Q121. Rate-limited LLM client stub
 
-**Difficulty:** medium · **Slug:** `rate-limited-client`
+*medium*
 
-**Java trap:** Combine token bucket with call wrapper.
-
-**Prompt**
+**Question**
 
 RateLimitedClient(limiter, call_fn): .ask(prompt) waits until limiter.allow()
 then returns call_fn(prompt). limiter has allow()->bool; busy-wait with
 time.sleep(0.001) until allowed (ok for exercise).
 
-<details>
-<summary>Solution</summary>
+*Java trap:* Combine token bucket with call wrapper.
+
+**Answer**
 
 ```python
 import time
@@ -3453,20 +3314,19 @@ class RateLimitedClient:
         return self.call_fn(prompt)
 ```
 
-</details>
+---
 
-### 122. Embedding table lookup
+### Q122. Embedding table lookup
 
-**Difficulty:** easy · **Slug:** `embedding-lookup`
+*easy*
 
-**Java trap:** dict of vectors; mean-pool token embeddings.
-
-**Prompt**
+**Question**
 
 mean_pool(table, token_ids) average vectors; unknown id → skip; all missing → zeros dim from any table value or [].
 
-<details>
-<summary>Solution</summary>
+*Java trap:* dict of vectors; mean-pool token embeddings.
+
+**Answer**
 
 ```python
 def mean_pool(table, token_ids):
@@ -3485,21 +3345,20 @@ def mean_pool(table, token_ids):
     return [x / n for x in acc]
 ```
 
-</details>
+---
 
-### 123. Scaled dot-product scores
+### Q123. Scaled dot-product scores
 
-**Difficulty:** hard · **Slug:** `attention-scores`
+*hard*
 
-**Java trap:** Attention interview whiteboard in pure Python.
-
-**Prompt**
+**Question**
 
 attention(q, ks) q vector, ks list of key vectors (same dim).
 Return softmax over [dot(q,k)/sqrt(dim) for k in ks].
 
-<details>
-<summary>Solution</summary>
+*Java trap:* Attention interview whiteboard in pure Python.
+
+**Answer**
 
 ```python
 import math
@@ -3514,22 +3373,21 @@ def attention(q, ks):
     return [e / s for e in exps]
 ```
 
-</details>
+---
 
 ## 10 — Typing, packaging, tests
 
-### 124. Generic Stack with TypeVar
+### Q124. Generic Stack with TypeVar
 
-**Difficulty:** medium · **Slug:** `type-hints-generics`
+*medium*
 
-**Java trap:** Java Stack<E>; typing.TypeVar + Generic.
-
-**Prompt**
+**Question**
 
 Generic Stack[T] with push/pop/peek. pop on empty raises IndexError.
 
-<details>
-<summary>Solution</summary>
+*Java trap:* Java Stack<E>; typing.TypeVar + Generic.
+
+**Answer**
 
 ```python
 from typing import Generic, TypeVar, List
@@ -3550,21 +3408,20 @@ class Stack(Generic[T]):
         return self._data[-1]
 ```
 
-</details>
+---
 
-### 125. typing.overload documentation
+### Q125. typing.overload documentation
 
-**Difficulty:** medium · **Slug:** `overload-parse`
+*medium*
 
-**Java trap:** Method overloads — Python uses @overload stubs + one impl.
-
-**Prompt**
+**Question**
 
 parse(x: str)->int and parse(x: list[str])->list[int] via overload.
 Implementation accepts both.
 
-<details>
-<summary>Solution</summary>
+*Java trap:* Method overloads — Python uses @overload stubs + one impl.
+
+**Answer**
 
 ```python
 from typing import overload, List, Union
@@ -3580,20 +3437,19 @@ def parse(x: Union[str, list]):
     return [int(i) for i in x]
 ```
 
-</details>
+---
 
-### 126. TypedDict payload
+### Q126. TypedDict payload
 
-**Difficulty:** easy · **Slug:** `typed-dict-user`
+*easy*
 
-**Java trap:** DTOs without classes — TypedDict.
-
-**Prompt**
+**Question**
 
 define UserDict TypedDict with id:int, name:str, active:bool optional total=False for active only — use inheritance or Required.
 
-<details>
-<summary>Solution</summary>
+*Java trap:* DTOs without classes — TypedDict.
+
+**Answer**
 
 ```python
 from typing import TypedDict, Required
@@ -3607,40 +3463,38 @@ def make_user(id, name, active=True) -> UserDict:
     return {'id': id, 'name': name, 'active': active}
 ```
 
-</details>
+---
 
-### 127. Parametrize cases builder
+### Q127. Parametrize cases builder
 
-**Difficulty:** easy · **Slug:** `pytest-parametrize-fn`
+*easy*
 
-**Java trap:** JUnitParameterized; build list of (input, expected) tuples.
-
-**Prompt**
+**Question**
 
 cases_for_square() returns [(0,0),(2,4),(-3,9)] for a square function test table.
 
-<details>
-<summary>Solution</summary>
+*Java trap:* JUnitParameterized; build list of (input, expected) tuples.
+
+**Answer**
 
 ```python
 def cases_for_square():
     return [(0, 0), (2, 4), (-3, 9)]
 ```
 
-</details>
+---
 
-### 128. dataclass slots=True
+### Q128. dataclass slots=True
 
-**Difficulty:** easy · **Slug:** `dataclass-slots-py312`
+*easy*
 
-**Java trap:** Frozen + slots record.
-
-**Prompt**
+**Question**
 
 Item dataclass with sku:str, qty:int, slots=True, frozen=True.
 
-<details>
-<summary>Solution</summary>
+*Java trap:* Frozen + slots record.
+
+**Answer**
 
 ```python
 from dataclasses import dataclass
@@ -3651,20 +3505,19 @@ class Item:
     qty: int
 ```
 
-</details>
+---
 
-### 129. __main__ argv parse
+### Q129. __main__ argv parse
 
-**Difficulty:** easy · **Slug:** `main-entrypoint`
+*easy*
 
-**Java trap:** public static void main; Python __name__ == '__main__'.
-
-**Prompt**
+**Question**
 
 parse_args(argv) where argv like ['prog','--name','Ada'] → {'name':'Ada'}. Only --name supported.
 
-<details>
-<summary>Solution</summary>
+*Java trap:* public static void main; Python __name__ == '__main__'.
+
+**Answer**
 
 ```python
 def parse_args(argv):
@@ -3680,20 +3533,19 @@ def parse_args(argv):
     return out
 ```
 
-</details>
+---
 
-### 130. Atomic file write
+### Q130. Atomic file write
 
-**Difficulty:** medium · **Slug:** `pathlib-atomic-write`
+*medium*
 
-**Java trap:** Write temp then replace — crash-safe config writes.
-
-**Prompt**
+**Question**
 
 atomic_write(path, text) write via temp file in same dir then os.replace.
 
-<details>
-<summary>Solution</summary>
+*Java trap:* Write temp then replace — crash-safe config writes.
+
+**Answer**
 
 ```python
 import os
@@ -3706,20 +3558,19 @@ def atomic_write(path, text):
     os.replace(tmp, path)
 ```
 
-</details>
+---
 
-### 131. nullcontext optional resource
+### Q131. nullcontext optional resource
 
-**Difficulty:** easy · **Slug:** `context-null`
+*easy*
 
-**Java trap:** Optional AutoCloseable; contextlib.nullcontext.
-
-**Prompt**
+**Question**
 
 maybe_open(path_or_none) returns context manager yielding file or None.
 
-<details>
-<summary>Solution</summary>
+*Java trap:* Optional AutoCloseable; contextlib.nullcontext.
+
+**Answer**
 
 ```python
 from contextlib import nullcontext
@@ -3730,21 +3581,20 @@ def maybe_open(path_or_none):
     return open(path_or_none, 'r', encoding='utf-8')
 ```
 
-</details>
+---
 
-### 132. Exception notes / chaining
+### Q132. Exception notes / chaining
 
-**Difficulty:** medium · **Slug:** `exception-group-notes`
+*medium*
 
-**Java trap:** Suppressed/causes; Python raise X from Y and add_note (3.11).
-
-**Prompt**
+**Question**
 
 wrap_failure(fn) calls fn(); on exception raise RuntimeError('wrap') from e
 and if add_note exists, add note 'failed in wrap_failure'.
 
-<details>
-<summary>Solution</summary>
+*Java trap:* Suppressed/causes; Python raise X from Y and add_note (3.11).
+
+**Answer**
 
 ```python
 def wrap_failure(fn):
@@ -3757,21 +3607,20 @@ def wrap_failure(fn):
         raise err from e
 ```
 
-</details>
+---
 
-### 133. runtime_checkable Protocol
+### Q133. runtime_checkable Protocol
 
-**Difficulty:** medium · **Slug:** `protocol-supports-close`
+*medium*
 
-**Java trap:** instanceof interface; @runtime_checkable Protocol.
-
-**Prompt**
+**Question**
 
 SupportsClose Protocol with close(). closer(obj) calls close if isinstance
 via Protocol, else no-op. Mark runtime_checkable.
 
-<details>
-<summary>Solution</summary>
+*Java trap:* instanceof interface; @runtime_checkable Protocol.
+
+**Answer**
 
 ```python
 from typing import Protocol, runtime_checkable
@@ -3785,5 +3634,4 @@ def closer(obj):
         obj.close()
 ```
 
-</details>
-
+---
