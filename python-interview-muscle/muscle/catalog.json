@@ -1,0 +1,1332 @@
+[
+  {
+    "id": 1,
+    "slug": "tuple-swap",
+    "track": "java-rewire",
+    "title": "Tuple swap without temp",
+    "difficulty": "easy",
+    "java_trap": "Java needs a temp variable or array swap helper.",
+    "prompt": "Return (b, a) using tuple unpacking. No temp variable, no list.",
+    "fn_name": "swap"
+  },
+  {
+    "id": 2,
+    "slug": "unpack-rest",
+    "track": "java-rewire",
+    "title": "Star-unpack head / rest / tail",
+    "difficulty": "easy",
+    "java_trap": "Java arrays force manual index math; Python unpacks.",
+    "prompt": "Given a non-empty sequence, return (first, middle_list, last).\nmiddle_list is everything between first and last (possibly empty).\nFor a single-element sequence, treat first==last and middle=[].\nActually: require len >= 2. For len==1, raise ValueError.",
+    "fn_name": "head_rest_tail"
+  },
+  {
+    "id": 3,
+    "slug": "truthiness-filter",
+    "track": "java-rewire",
+    "title": "Filter by Python truthiness",
+    "difficulty": "easy",
+    "java_trap": "Java has no single truthiness; empty list/0/'' are falsey in Python.",
+    "prompt": "Return a new list keeping only truthy values (use bool protocol, not `is True`).",
+    "fn_name": "keep_truthy"
+  },
+  {
+    "id": 4,
+    "slug": "eafp-parse-int",
+    "track": "java-rewire",
+    "title": "EAFP parse ints from mixed list",
+    "difficulty": "easy",
+    "java_trap": "Java LBYL with instanceof; Python prefers try/except (EAFP).",
+    "prompt": "Given a list of mixed objects, return a list of ints successfully parsed\nvia int(x). Skip values that raise ValueError or TypeError. Do not\npre-check types \u2014 use EAFP.",
+    "fn_name": "parse_ints"
+  },
+  {
+    "id": 5,
+    "slug": "slice-rotate",
+    "track": "java-rewire",
+    "title": "Rotate list with slicing",
+    "difficulty": "easy",
+    "java_trap": "Java Collections.rotate or manual loops; Python slicing is O(n) and clear.",
+    "prompt": "Rotate list xs left by k positions (k may be > len or negative).\nReturn a new list. Empty list \u2192 empty list.",
+    "fn_name": "rotate_left"
+  },
+  {
+    "id": 6,
+    "slug": "dict-get-default",
+    "track": "java-rewire",
+    "title": "Nested dict get without KeyError",
+    "difficulty": "easy",
+    "java_trap": "Java Map.get returns null; chaining NPEs. Use .get with defaults.",
+    "prompt": "Return data['user']['profile']['name'] if the path exists, else default.\nDo not use try/except. Do not use pandas.",
+    "fn_name": "nested_name"
+  },
+  {
+    "id": 7,
+    "slug": "enumerate-pairs",
+    "track": "java-rewire",
+    "title": "Index-aware transform with enumerate",
+    "difficulty": "easy",
+    "java_trap": "Java indexed for-loop; Python uses enumerate.",
+    "prompt": "Return list of strings f'{i}:{value}' for each item, i starting at start.",
+    "fn_name": "label_items"
+  },
+  {
+    "id": 8,
+    "slug": "zip-strict",
+    "track": "java-rewire",
+    "title": "Zip dict from parallel lists (strict)",
+    "difficulty": "easy",
+    "java_trap": "Java needs a loop and length check; zip(strict=True) is the Python 3.10+ idiom.",
+    "prompt": "Build a dict from keys and values. If lengths differ, raise ValueError.\nUse zip(strict=True) if available; otherwise emulate.",
+    "fn_name": "dict_from_parallel"
+  },
+  {
+    "id": 9,
+    "slug": "is-vs-eq",
+    "track": "java-rewire",
+    "title": "Identity vs equality helper",
+    "difficulty": "easy",
+    "java_trap": "Java == is reference for objects; equals() for value. Python == is value, is is identity.",
+    "prompt": "Return a tuple (equal, identical) for a and b comparing with == and is.",
+    "fn_name": "compare_pair"
+  },
+  {
+    "id": 10,
+    "slug": "walrus-chunk-read",
+    "track": "java-rewire",
+    "title": "Walrus operator chunk loop",
+    "difficulty": "medium",
+    "java_trap": "Java while((n=read())!=-1); Python 3.8+ walrus does the same cleanly.",
+    "prompt": "Given a callable read_chunk() that returns a list of items or [] when done,\ncollect all items into one list. Use the walrus operator in a while loop.\nDo not call read_chunk more than necessary.",
+    "fn_name": "drain_chunks"
+  },
+  {
+    "id": 11,
+    "slug": "context-temp-file",
+    "track": "java-rewire",
+    "title": "with-statement temp file pattern",
+    "difficulty": "medium",
+    "java_trap": "Java try-with-resources; Python `with` is the same idea \u2014 always show it.",
+    "prompt": "Write text to path using a with-open context manager (utf-8), then read it\nback and return the content. Truncate/overwrite if exists.",
+    "fn_name": "write_and_read"
+  },
+  {
+    "id": 12,
+    "slug": "fstring-debug",
+    "track": "java-rewire",
+    "title": "Debug f-string self-documenting",
+    "difficulty": "easy",
+    "java_trap": "Java string concat / SLF4J; Python 3.8 f'{x=}' is interview candy when used tastefully.",
+    "prompt": "Given name and score, return a debug string exactly like:\nname='Ada' score=99\nusing self-documenting f-string syntax (no manual labels beyond the vars).",
+    "fn_name": "debug_score"
+  },
+  {
+    "id": 13,
+    "slug": "match-http",
+    "track": "java-rewire",
+    "title": "Structural pattern match on status",
+    "difficulty": "medium",
+    "java_trap": "Java switch expressions; Python 3.10 match/case with guards.",
+    "prompt": "Classify HTTP status code:\n  1xx -> 'informational'\n  2xx -> 'success'\n  3xx -> 'redirect'\n  4xx -> 'client_error'\n  5xx -> 'server_error'\n  else -> 'invalid'\nUse match/case (not a chain of ifs).",
+    "fn_name": "http_class"
+  },
+  {
+    "id": 14,
+    "slug": "kwargs-merge-config",
+    "track": "java-rewire",
+    "title": "Kwargs overlay on defaults",
+    "difficulty": "easy",
+    "java_trap": "Java Builder pattern; Python dict merge | or {**a, **b}.",
+    "prompt": "Merge defaults and overrides (overrides win). Return a new dict.\nNeither input should be mutated.",
+    "fn_name": "merge_config"
+  },
+  {
+    "id": 15,
+    "slug": "pathlib-suffix-walk",
+    "track": "java-rewire",
+    "title": "Pathlib collect suffixes",
+    "difficulty": "medium",
+    "java_trap": "Java NIO Files.walk; Python pathlib is the modern answer.",
+    "prompt": "Recursively find all files under root with the given suffix (e.g. '.py').\nReturn sorted paths as strings. Use pathlib.",
+    "fn_name": "find_by_suffix"
+  },
+  {
+    "id": 16,
+    "slug": "repr-vs-str",
+    "track": "data-model",
+    "title": "Point with __repr__ and __str__",
+    "difficulty": "easy",
+    "java_trap": "Java toString serves both; Python splits debug (__repr__) vs human (__str__).",
+    "prompt": "Implement class Point(x, y) with:\n  str(p) -> '(x, y)'\n  repr(p) -> 'Point(x, y)' with values.",
+    "fn_name": "Point"
+  },
+  {
+    "id": 17,
+    "slug": "eq-hash-frozen",
+    "track": "data-model",
+    "title": "Equality + hash for value object",
+    "difficulty": "medium",
+    "java_trap": "Java equals/hashCode contract; same in Python \u2014 mutable hashed objects are a footgun.",
+    "prompt": "Implement immutable UserId(value: str) usable as dict keys.\nEqual when value equal. Raise TypeError if value is not str.",
+    "fn_name": "UserId"
+  },
+  {
+    "id": 18,
+    "slug": "dataclass-order",
+    "track": "data-model",
+    "title": "Ordered dataclass",
+    "difficulty": "easy",
+    "java_trap": "Java record + Comparable; Python dataclass(order=True).",
+    "prompt": "Create a dataclass Version(major, minor, patch) that sorts naturally\nand is frozen. Field order defines comparison.",
+    "fn_name": "Version"
+  },
+  {
+    "id": 19,
+    "slug": "getitem-vector",
+    "track": "data-model",
+    "title": "Sequence protocol Vector",
+    "difficulty": "medium",
+    "java_trap": "Java List interface; Python __len__ + __getitem__ enables iteration/slicing.",
+    "prompt": "Vector wrapping a list of numbers. Support len(), indexing, and slicing\n(slicing returns a new Vector). Iteration should work automatically.",
+    "fn_name": "Vector"
+  },
+  {
+    "id": 20,
+    "slug": "context-timer",
+    "track": "data-model",
+    "title": "Context manager timer",
+    "difficulty": "medium",
+    "java_trap": "Java AutoCloseable; Python __enter__/__exit__ or contextlib.",
+    "prompt": "Timer context manager. On exit, set .elapsed to seconds (float) spent inside.\nUse time.perf_counter. Suppress nothing.",
+    "fn_name": "Timer"
+  },
+  {
+    "id": 21,
+    "slug": "contextlib-closing",
+    "track": "data-model",
+    "title": "contextlib.contextmanager generator",
+    "difficulty": "medium",
+    "java_trap": "Generator-based resource lifecycle is a Python-specific idiom interviewers love.",
+    "prompt": "Write @contextmanager function acquired(lock) that acquires lock (call .acquire()),\nyields the lock, and always releases in finally.",
+    "fn_name": "acquired"
+  },
+  {
+    "id": 22,
+    "slug": "callable-counter",
+    "track": "data-model",
+    "title": "Callable object with __call__",
+    "difficulty": "easy",
+    "java_trap": "Java Function/Supplier interfaces; Python any object can be callable.",
+    "prompt": "Counter() instance: each call increments and returns the new count.\nStart at 0; first call returns 1.",
+    "fn_name": "CounterCall"
+  },
+  {
+    "id": 23,
+    "slug": "property-validated",
+    "track": "data-model",
+    "title": "Validated property",
+    "difficulty": "medium",
+    "java_trap": "Java getters/setters; Python @property keeps attribute syntax.",
+    "prompt": "class Temperature with .celsius property. Setter rejects values below -273.15\nwith ValueError. Init via Temperature(celsius=...).",
+    "fn_name": "Temperature"
+  },
+  {
+    "id": 24,
+    "slug": "protocol-dumpable",
+    "track": "data-model",
+    "title": "Typing Protocol for dump()",
+    "difficulty": "medium",
+    "java_trap": "Java interfaces; Python Protocol is structural typing (duck typing + types).",
+    "prompt": "Define Protocol Dumpable with method dump(self) -> dict.\nImplement to_jsonable(obj: Dumpable) -> dict that calls dump().\nAlso implement User(name) with dump.\n(Runtime check optional; focus on Protocol + function.)",
+    "fn_name": "to_jsonable"
+  },
+  {
+    "id": 25,
+    "slug": "slots-memory",
+    "track": "data-model",
+    "title": "__slots__ tiny record",
+    "difficulty": "easy",
+    "java_trap": "Java objects have fixed fields; Python __dict__ is flexible but heavier \u2014 slots when it matters.",
+    "prompt": "class Node with __slots__ = ('value', 'next'). Init value, next=None.\nAssigning an unknown attribute must raise AttributeError.",
+    "fn_name": "Node"
+  },
+  {
+    "id": 26,
+    "slug": "descriptor-logged-attr",
+    "track": "data-model",
+    "title": "Simple data descriptor",
+    "difficulty": "hard",
+    "java_trap": "Rare in Java; descriptors power @property and ORMs \u2014 senior signal if you know them.",
+    "prompt": "LoggedAttr descriptor: stores per-instance value under a private name.\nOn set, append (name, value) to instance._log list (create if missing).\nOn get, return stored value or default if unset.\nclass Demo: x = LoggedAttr('x', default=0)",
+    "fn_name": "LoggedAttr"
+  },
+  {
+    "id": 27,
+    "slug": "abc-repository",
+    "track": "data-model",
+    "title": "ABC repository interface",
+    "difficulty": "medium",
+    "java_trap": "Java abstract class/interface; Python abc.ABC + @abstractmethod.",
+    "prompt": "Abstract Repository with abstract get(id) and save(entity).\nInMemoryRepo implements with a dict. save uses entity.id as key.",
+    "fn_name": "InMemoryRepo"
+  },
+  {
+    "id": 28,
+    "slug": "gen-countdown",
+    "track": "iterators",
+    "title": "Countdown generator",
+    "difficulty": "easy",
+    "java_trap": "Java Iterator/Stream; Python yield is lighter and stateful.",
+    "prompt": "Yield n, n-1, ... 1. If n<=0, yield nothing.",
+    "fn_name": "countdown"
+  },
+  {
+    "id": 29,
+    "slug": "gen-exhaust-once",
+    "track": "iterators",
+    "title": "Generators are single-pass",
+    "difficulty": "easy",
+    "java_trap": "Java Streams also single-pass; candidates forget and 'reuse' a generator.",
+    "prompt": "Implement sum_twice(iterable) that tries to sum an iterable twice and returns\n(first_sum, second_sum). This demonstrates generators exhaust.",
+    "fn_name": "sum_twice"
+  },
+  {
+    "id": 30,
+    "slug": "yield-from-flatten",
+    "track": "iterators",
+    "title": "yield from flatten one level",
+    "difficulty": "easy",
+    "java_trap": "Java flatMap; Python yield from delegates iteration.",
+    "prompt": "Flatten one level: flatten([[1,2],[3],[],[4,5]]) -> 1..5 as generator.",
+    "fn_name": "flatten"
+  },
+  {
+    "id": 31,
+    "slug": "sliding-window",
+    "track": "iterators",
+    "title": "Sliding window iterator",
+    "difficulty": "medium",
+    "java_trap": "Common ML/backend batching cousin; use collections.deque.",
+    "prompt": "Yield tuples of size size over xs. If len(xs) < size, yield nothing.",
+    "fn_name": "window"
+  },
+  {
+    "id": 32,
+    "slug": "batched-iter",
+    "track": "iterators",
+    "title": "Batch iterable into lists of n",
+    "difficulty": "medium",
+    "java_trap": "Guava Lists.partition; Python 3.12 itertools.batched \u2014 implement yourself.",
+    "prompt": "Yield lists of at most n items from iterable. Last batch may be smaller.\nn must be >= 1.",
+    "fn_name": "batched"
+  },
+  {
+    "id": 33,
+    "slug": "itertools-groupby-words",
+    "track": "iterators",
+    "title": "groupby runs of consecutive keys",
+    "difficulty": "medium",
+    "java_trap": "groupby only groups *consecutive* keys \u2014 classic interview trap.",
+    "prompt": "Given a pre-sorted list of (key, value), return dict key -> list of values\nusing itertools.groupby.",
+    "fn_name": "group_sorted"
+  },
+  {
+    "id": 34,
+    "slug": "islice-page",
+    "track": "iterators",
+    "title": "Pagination with islice",
+    "difficulty": "easy",
+    "java_trap": "Stream.skip/limit; itertools.islice is the stdlib tool.",
+    "prompt": "Return page (0-based) of size page_size from xs as a list.",
+    "fn_name": "page"
+  },
+  {
+    "id": 35,
+    "slug": "tee-branch",
+    "track": "iterators",
+    "title": "tee for dual pass",
+    "difficulty": "medium",
+    "java_trap": "Need two passes over a one-shot iterator without list() \u2014 itertools.tee.",
+    "prompt": "Given a one-shot iterable of numbers, return (count, total) without\nconverting the whole thing to a list first. Use itertools.tee.",
+    "fn_name": "count_and_sum"
+  },
+  {
+    "id": 36,
+    "slug": "accumulate-running",
+    "track": "iterators",
+    "title": "Running balance with accumulate",
+    "difficulty": "easy",
+    "java_trap": "Manual loop is fine; accumulate shows stdlib fluency.",
+    "prompt": "Given deltas starting from 0, return list of running balances via itertools.accumulate.",
+    "fn_name": "running_balance"
+  },
+  {
+    "id": 37,
+    "slug": "unique-everseen",
+    "track": "iterators",
+    "title": "Unique ever-seen lazy",
+    "difficulty": "medium",
+    "java_trap": "LinkedHashSet; Python generator + set for lazy unique.",
+    "prompt": "Yield unique items preserving first-seen order (lazy).",
+    "fn_name": "unique_everseen"
+  },
+  {
+    "id": 38,
+    "slug": "roundrobin",
+    "track": "iterators",
+    "title": "Round-robin merge",
+    "difficulty": "hard",
+    "java_trap": "Fair scheduling across iterators \u2014 good concurrency mental model.",
+    "prompt": "Round-robin yield from multiple iterables until all exhausted.\nSkip exhausted ones. roundrobin('ABC', 'D', 'EF') -> A D E B F C",
+    "fn_name": "roundrobin"
+  },
+  {
+    "id": 39,
+    "slug": "pipeline-lazy",
+    "track": "iterators",
+    "title": "Lazy processing pipeline",
+    "difficulty": "medium",
+    "java_trap": "Stream pipeline; keep generators \u2014 no intermediate lists.",
+    "prompt": "pipeline(nums): yield str(n*n) for even n only, lazy.",
+    "fn_name": "pipeline"
+  },
+  {
+    "id": 40,
+    "slug": "send-running-avg",
+    "track": "iterators",
+    "title": "Generator .send for running average",
+    "difficulty": "hard",
+    "java_trap": "Coroutines via send() \u2014 niche but shows depth beyond for-loops.",
+    "prompt": "running_avg() coroutine: prime with next()/__next__, then send numbers.\nAfter each send, yield the arithmetic mean so far. Send None to stop.",
+    "fn_name": "running_avg"
+  },
+  {
+    "id": 41,
+    "slug": "iter-with-sentinel",
+    "track": "iterators",
+    "title": "iter(callable, sentinel)",
+    "difficulty": "medium",
+    "java_trap": "Two-arg iter is underused and very Pythonic for readers.",
+    "prompt": "drain_reader(read_fn, sentinel='') collects read_fn() results until sentinel.\nUse iter(read_fn, sentinel).",
+    "fn_name": "drain_reader"
+  },
+  {
+    "id": 42,
+    "slug": "pairwise-diff",
+    "track": "iterators",
+    "title": "Pairwise differences",
+    "difficulty": "easy",
+    "java_trap": "Implement pairwise (itertools.pairwise in 3.10+).",
+    "prompt": "Return list of (b-a) for consecutive pairs in xs.",
+    "fn_name": "diffs"
+  },
+  {
+    "id": 43,
+    "slug": "closure-maker",
+    "track": "functions",
+    "title": "Closure factory",
+    "difficulty": "easy",
+    "java_trap": "Java lambdas capture effectively-final; Python closes over names (late binding!).",
+    "prompt": "make_multiplier(n) returns a function that multiplies its argument by n.",
+    "fn_name": "make_multiplier"
+  },
+  {
+    "id": 44,
+    "slug": "late-binding-trap",
+    "track": "functions",
+    "title": "Fix late-binding lambdas",
+    "difficulty": "medium",
+    "java_trap": "Classic Python gotcha: lambdas in loop capture variable, not value.",
+    "prompt": "make_adders(n) should return a list of n functions where funcs[i](x) == x+i.\nFix the late-binding bug (do not use a class).",
+    "fn_name": "make_adders"
+  },
+  {
+    "id": 45,
+    "slug": "mutable-default",
+    "track": "functions",
+    "title": "Safe default for accumulating list",
+    "difficulty": "easy",
+    "java_trap": "Mutable default args are shared \u2014 deadly interview filter.",
+    "prompt": "append_item(item, bucket=None) appends to bucket (new list if None) and returns it.",
+    "fn_name": "append_item"
+  },
+  {
+    "id": 46,
+    "slug": "decorator-time",
+    "track": "functions",
+    "title": "Timing decorator with wraps",
+    "difficulty": "medium",
+    "java_trap": "Annotations/AOP; Python decorators + functools.wraps preserve metadata.",
+    "prompt": "timed(fn) decorator: set fn_wrapper.last_elapsed after each call (perf_counter).\nPreserve __name__ via wraps.",
+    "fn_name": "timed"
+  },
+  {
+    "id": 47,
+    "slug": "decorator-retry",
+    "track": "functions",
+    "title": "Parameterized retry decorator",
+    "difficulty": "medium",
+    "java_trap": "Resilience4j annotations; show decorator factories (decorator with args).",
+    "prompt": "retry(times, exceptions=(Exception,)) retries the function up to times\non matching exceptions. After final failure, re-raise.",
+    "fn_name": "retry"
+  },
+  {
+    "id": 48,
+    "slug": "lru-cache-fib",
+    "track": "functions",
+    "title": "lru_cache fibonacci",
+    "difficulty": "easy",
+    "java_trap": "Memoization by hand vs @lru_cache \u2014 know both.",
+    "prompt": "fib(n) with functools.lru_cache. n>=0, fib(0)=0, fib(1)=1.",
+    "fn_name": "fib"
+  },
+  {
+    "id": 49,
+    "slug": "partial-sort-key",
+    "track": "functions",
+    "title": "partial for sort key",
+    "difficulty": "easy",
+    "java_trap": "Comparator.comparing; functools.partial binds args.",
+    "prompt": "sort_by_field(rows, field) returns rows sorted by dict field ascending,\nusing functools.partial or operator.itemgetter (either ok).",
+    "fn_name": "sort_by_field"
+  },
+  {
+    "id": 50,
+    "slug": "singledispatch-jsonish",
+    "track": "functions",
+    "title": "singledispatch serializer",
+    "difficulty": "medium",
+    "java_trap": "Visitor / overload; singledispatch is the stdlib multimethod.",
+    "prompt": "to_jsonish(obj):\n  None -> None\n  (bool,int,float,str) -> as-is\n  list/tuple -> list of to_jsonish\n  dict -> {str(k): to_jsonish(v)}\nUse functools.singledispatch.",
+    "fn_name": "to_jsonish"
+  },
+  {
+    "id": 51,
+    "slug": "callback-compose",
+    "track": "functions",
+    "title": "Function composition",
+    "difficulty": "easy",
+    "java_trap": "Function.andThen; compose(f,g)(x) == f(g(x)).",
+    "prompt": "compose(f, g) returns a function that computes f(g(x)).",
+    "fn_name": "compose"
+  },
+  {
+    "id": 52,
+    "slug": "map-filter-reduce",
+    "track": "functions",
+    "title": "map/filter/reduce pipeline",
+    "difficulty": "easy",
+    "java_trap": "Streams map/filter/reduce \u2014 know Python equivalents and when list comps win.",
+    "prompt": "sum_squares_of_odds(xs) via filter/map/sum (or reduce). Odds only, square, sum.",
+    "fn_name": "sum_squares_of_odds"
+  },
+  {
+    "id": 53,
+    "slug": "decorator-count-calls",
+    "track": "functions",
+    "title": "Count calls decorator",
+    "difficulty": "easy",
+    "java_trap": "Simple decorator state on wrapper attributes.",
+    "prompt": "count_calls(fn) adds .calls attribute starting at 0, increments each invocation.",
+    "fn_name": "count_calls"
+  },
+  {
+    "id": 54,
+    "slug": "cache-method-per-instance",
+    "track": "functions",
+    "title": "cached_property style",
+    "difficulty": "medium",
+    "java_trap": "Lazy init fields; functools.cached_property is the modern answer.",
+    "prompt": "class Loader with expensive() method that should compute once per instance.\nUse functools.cached_property. expensive returns len(self.data) * 2 and\nincrements self.hits each real computation.",
+    "fn_name": "Loader"
+  },
+  {
+    "id": 55,
+    "slug": "counter-anagram",
+    "track": "collections",
+    "title": "Anagram check with Counter",
+    "difficulty": "easy",
+    "java_trap": "HashMap frequency tables; Counter is the idiom.",
+    "prompt": "are_anagrams(a, b) ignoring spaces and case.",
+    "fn_name": "are_anagrams"
+  },
+  {
+    "id": 56,
+    "slug": "defaultdict-graph",
+    "track": "collections",
+    "title": "Adjacency list with defaultdict",
+    "difficulty": "easy",
+    "java_trap": "computeIfAbsent; defaultdict(list) is cleaner.",
+    "prompt": "build_graph(edges) where edges is list of (u,v) undirected \u2192 dict node->sorted neighbors.",
+    "fn_name": "build_graph"
+  },
+  {
+    "id": 57,
+    "slug": "deque-palindrome",
+    "track": "collections",
+    "title": "Palindrome with deque",
+    "difficulty": "easy",
+    "java_trap": "ArrayDeque; collections.deque for O(1) both ends.",
+    "prompt": "is_palindrome(s) alphanumeric only, case-insensitive, using deque.",
+    "fn_name": "is_palindrome"
+  },
+  {
+    "id": 58,
+    "slug": "heap-topk",
+    "track": "collections",
+    "title": "Top-k with heapq",
+    "difficulty": "medium",
+    "java_trap": "PriorityQueue; heapq.nlargest is idiomatic.",
+    "prompt": "topk(xs, k) returns k largest sorted descending. k may exceed len.",
+    "fn_name": "topk"
+  },
+  {
+    "id": 59,
+    "slug": "heap-merge-k",
+    "track": "collections",
+    "title": "Merge k sorted lists",
+    "difficulty": "medium",
+    "java_trap": "heapq.merge lazily merges sorted inputs.",
+    "prompt": "merge_sorted(list_of_sorted_lists) -> one sorted list.",
+    "fn_name": "merge_sorted"
+  },
+  {
+    "id": 60,
+    "slug": "bisect-grade",
+    "track": "collections",
+    "title": "Grade bands with bisect",
+    "difficulty": "medium",
+    "java_trap": "binarySearch; bisect keeps sorted insertion points.",
+    "prompt": "grade(score) with breakpoints [60, 70, 80, 90] -> labels\n['F','D','C','B','A'] using bisect.",
+    "fn_name": "grade"
+  },
+  {
+    "id": 61,
+    "slug": "namedtuple-row",
+    "track": "collections",
+    "title": "namedtuple records",
+    "difficulty": "easy",
+    "java_trap": "records; namedtuple is lightweight immutable row type.",
+    "prompt": "make_trade(symbol, qty, price) returns a namedtuple Trade with .notional = qty*price property via method.",
+    "fn_name": "make_trade"
+  },
+  {
+    "id": 62,
+    "slug": "dict-merge-deep",
+    "track": "collections",
+    "title": "Deep merge dicts",
+    "difficulty": "medium",
+    "java_trap": "Nested config overlays \u2014 common backend task.",
+    "prompt": "deep_merge(a, b) recursively merges dicts (b wins on conflicts).\nNon-dict values are replaced. Do not mutate inputs.",
+    "fn_name": "deep_merge"
+  },
+  {
+    "id": 63,
+    "slug": "set-ops-index",
+    "track": "collections",
+    "title": "Set algebra for tags",
+    "difficulty": "easy",
+    "java_trap": "retainAll/removeAll; Python set operators are readable.",
+    "prompt": "tag_report(required, have) -> dict with missing, extra, ok (bool all required present).",
+    "fn_name": "tag_report"
+  },
+  {
+    "id": 64,
+    "slug": "sort-stable-multi",
+    "track": "collections",
+    "title": "Stable multi-key sort",
+    "difficulty": "medium",
+    "java_trap": "Python sort is stable \u2014 sort by secondary then primary.",
+    "prompt": "sort_people(people): each is dict with name, dept, age.\nSort by dept asc, then age asc, then name asc. Use stable sorts or a tuple key.",
+    "fn_name": "sort_people"
+  },
+  {
+    "id": 65,
+    "slug": "chainmap-defaults",
+    "track": "collections",
+    "title": "ChainMap layered settings",
+    "difficulty": "medium",
+    "java_trap": "Layered config without copying \u2014 ChainMap.",
+    "prompt": "resolve(key, overlays) where overlays is a list of dicts from highest to lowest priority.\nReturn first found value or raise KeyError. Use ChainMap.",
+    "fn_name": "resolve"
+  },
+  {
+    "id": 66,
+    "slug": "counter-most-common",
+    "track": "collections",
+    "title": "Mode via most_common",
+    "difficulty": "easy",
+    "java_trap": "Frequency mode; Counter.most_common(1).",
+    "prompt": "mode(xs) returns the most common element. Tie-break: smallest element.",
+    "fn_name": "mode"
+  },
+  {
+    "id": 67,
+    "slug": "deque-maxlen-log",
+    "track": "collections",
+    "title": "Rolling log with maxlen",
+    "difficulty": "easy",
+    "java_trap": "Ring buffer; deque(maxlen=n).",
+    "prompt": "RollingLog(n) with .add(item) and .items() list oldest\u2192newest, capacity n.",
+    "fn_name": "RollingLog"
+  },
+  {
+    "id": 68,
+    "slug": "invert-index",
+    "track": "collections",
+    "title": "Inverted index",
+    "difficulty": "medium",
+    "java_trap": "Search indexing micro-exercise \u2014 defaultdict(set).",
+    "prompt": "invert(docs: dict[id, list[str]]) -> dict[term, sorted list of ids].",
+    "fn_name": "invert"
+  },
+  {
+    "id": 69,
+    "slug": "transpose-rows",
+    "track": "collections",
+    "title": "Transpose rows with zip",
+    "difficulty": "easy",
+    "java_trap": "zip(*matrix) transposition trick.",
+    "prompt": "transpose(matrix) for rectangular list-of-lists.",
+    "fn_name": "transpose"
+  },
+  {
+    "id": 70,
+    "slug": "two-sum-indices",
+    "track": "algorithms",
+    "title": "Two-sum indices",
+    "difficulty": "easy",
+    "java_trap": "HashMap one-pass; dict is the Python HashMap.",
+    "prompt": "two_sum(nums, target) -> tuple of two indices (i<j) or None.",
+    "fn_name": "two_sum"
+  },
+  {
+    "id": 71,
+    "slug": "sliding-window-max-sum",
+    "track": "algorithms",
+    "title": "Max sum subarray of size k",
+    "difficulty": "easy",
+    "java_trap": "Classic sliding window \u2014 show O(n) not O(nk).",
+    "prompt": "max_sum_k(xs, k) maximum sum of any contiguous subarray of length k. Assume len>=k>=1.",
+    "fn_name": "max_sum_k"
+  },
+  {
+    "id": 72,
+    "slug": "prefix-range-sum",
+    "track": "algorithms",
+    "title": "Prefix sums range query",
+    "difficulty": "easy",
+    "java_trap": "Prefetch prefix array; inclusive indices.",
+    "prompt": "class RangeSum(xs) with .sum(i, j) inclusive in O(1).",
+    "fn_name": "RangeSum"
+  },
+  {
+    "id": 73,
+    "slug": "bfs-shortest",
+    "track": "algorithms",
+    "title": "BFS shortest path length",
+    "difficulty": "medium",
+    "java_trap": "Queue + visited; use collections.deque.",
+    "prompt": "shortest(graph, start, goal) unweighted adjacency dict \u2192 fewest edges or -1.",
+    "fn_name": "shortest"
+  },
+  {
+    "id": 74,
+    "slug": "topo-sort",
+    "track": "algorithms",
+    "title": "Topological sort Kahn",
+    "difficulty": "medium",
+    "java_trap": "Kahn's algorithm with indegree + deque.",
+    "prompt": "topo(nodes, edges) -> list order or None if cycle. edges list of (u,v) meaning u\u2192v.",
+    "fn_name": "topo"
+  },
+  {
+    "id": 75,
+    "slug": "union-find",
+    "track": "algorithms",
+    "title": "Union-Find / Disjoint Set",
+    "difficulty": "medium",
+    "java_trap": "Path compression + union by rank \u2014 say it out loud.",
+    "prompt": "DSU class with find/union/connected. union returns False if already connected.",
+    "fn_name": "DSU"
+  },
+  {
+    "id": 76,
+    "slug": "binary-search-first",
+    "track": "algorithms",
+    "title": "Bisect leftmost boundary",
+    "difficulty": "medium",
+    "java_trap": "Lower bound; bisect_left or hand-rolled.",
+    "prompt": "first_true(lo, hi, pred) find smallest x in [lo, hi) where pred(x) is True, else hi.",
+    "fn_name": "first_true"
+  },
+  {
+    "id": 77,
+    "slug": "lru-cache-impl",
+    "track": "algorithms",
+    "title": "LRU cache implementation",
+    "difficulty": "hard",
+    "java_trap": "LinkedHashMap; Python OrderedDict move_to_end or dict + order.",
+    "prompt": "LRUCache(capacity) with get/put. get misses return -1. Evict least recently used.",
+    "fn_name": "LRUCache"
+  },
+  {
+    "id": 78,
+    "slug": "interval-merge",
+    "track": "algorithms",
+    "title": "Merge intervals",
+    "difficulty": "medium",
+    "java_trap": "Sort then sweep \u2014 staple interview.",
+    "prompt": "merge_intervals(intervals) list of [start,end] \u2192 merged sorted.",
+    "fn_name": "merge_intervals"
+  },
+  {
+    "id": 79,
+    "slug": "trie-prefix",
+    "track": "algorithms",
+    "title": "Trie insert/search/startswith",
+    "difficulty": "medium",
+    "java_trap": "Nested dicts beat class-heavy Java tries in interviews.",
+    "prompt": "Trie with insert/search/starts_with.",
+    "fn_name": "Trie"
+  },
+  {
+    "id": 80,
+    "slug": "dijkstra",
+    "track": "algorithms",
+    "title": "Dijkstra with heapq",
+    "difficulty": "hard",
+    "java_trap": "PriorityQueue + dist map; heapq with (dist, node).",
+    "prompt": "dijkstra(graph, start) weighted adj dict node->{nbr:w} \u2192 dist dict.",
+    "fn_name": "dijkstra"
+  },
+  {
+    "id": 81,
+    "slug": "serialize-tree",
+    "track": "algorithms",
+    "title": "Serialize / deserialize binary tree",
+    "difficulty": "hard",
+    "java_trap": "LeetCode-style; use None markers and BFS or preorder.",
+    "prompt": "Node(val, left=None, right=None).\nserialize(root)->str and deserialize(s)->root. Round-trip must work.\nUse '#' for null and commas.",
+    "fn_name": "serialize"
+  },
+  {
+    "id": 82,
+    "slug": "kadane",
+    "track": "algorithms",
+    "title": "Kadane max subarray",
+    "difficulty": "easy",
+    "java_trap": "Classic DP; keep it tight.",
+    "prompt": "max_subarray(nums) non-empty \u2192 maximum contiguous sum.",
+    "fn_name": "max_subarray"
+  },
+  {
+    "id": 83,
+    "slug": "bit-single-number",
+    "track": "algorithms",
+    "title": "XOR single number",
+    "difficulty": "easy",
+    "java_trap": "Bit tricks transfer 1:1 \u2014 still ask XOR identity.",
+    "prompt": "single_number(nums) every element appears twice except one.",
+    "fn_name": "single_number"
+  },
+  {
+    "id": 84,
+    "slug": "dp-coin-change",
+    "track": "algorithms",
+    "title": "Coin change fewest coins",
+    "difficulty": "medium",
+    "java_trap": "Bottom-up DP array; use math.inf.",
+    "prompt": "coin_change(coins, amount) fewest coins or -1.",
+    "fn_name": "coin_change"
+  },
+  {
+    "id": 85,
+    "slug": "thread-safe-counter",
+    "track": "concurrency",
+    "title": "Thread-safe counter",
+    "difficulty": "medium",
+    "java_trap": "synchronized / AtomicInteger; threading.Lock.",
+    "prompt": "SafeCounter with .inc() and .value using a Lock.",
+    "fn_name": "SafeCounter"
+  },
+  {
+    "id": 86,
+    "slug": "bounded-queue-prodcon",
+    "track": "concurrency",
+    "title": "Producer-consumer with Queue",
+    "difficulty": "medium",
+    "java_trap": "BlockingQueue; queue.Queue is the stdlib answer.",
+    "prompt": "run_pipeline(items, workers, handler) fans out items via Queue,\nworkers call handler(item), return list of results in completion-agnostic\nsorted order by item for determinism. Use queue.Queue and threads.",
+    "fn_name": "run_pipeline"
+  },
+  {
+    "id": 87,
+    "slug": "concurrent-futures-map",
+    "track": "concurrency",
+    "title": "ThreadPoolExecutor map",
+    "difficulty": "easy",
+    "java_trap": "ExecutorService; concurrent.futures is the modern API.",
+    "prompt": "parallel_square(xs) using ThreadPoolExecutor.map \u2192 list of squares.",
+    "fn_name": "parallel_square"
+  },
+  {
+    "id": 88,
+    "slug": "asyncio-gather",
+    "track": "concurrency",
+    "title": "asyncio.gather fan-out",
+    "difficulty": "medium",
+    "java_trap": "CompletableFuture.allOf; asyncio.gather.",
+    "prompt": "async def parallel_fetch(ids, fetch_coro) -> list results in same order.\nfetch_coro(id) is an async callable. Use asyncio.gather.",
+    "fn_name": "parallel_fetch"
+  },
+  {
+    "id": 89,
+    "slug": "asyncio-timeout",
+    "track": "concurrency",
+    "title": "asyncio timeout wrapper",
+    "difficulty": "medium",
+    "java_trap": "orTimeout; asyncio.wait_for / timeout context.",
+    "prompt": "async with_timeout(coro, seconds) returns result or raises TimeoutError.",
+    "fn_name": "with_timeout"
+  },
+  {
+    "id": 90,
+    "slug": "asyncio-semaphore",
+    "track": "concurrency",
+    "title": "Semaphore rate limit",
+    "difficulty": "medium",
+    "java_trap": "Limit concurrency for outbound API calls.",
+    "prompt": "async map_limited(xs, coro_fn, limit) runs at most limit tasks at once,\npreserves order of results.",
+    "fn_name": "map_limited"
+  },
+  {
+    "id": 91,
+    "slug": "asyncio-queue-workers",
+    "track": "concurrency",
+    "title": "asyncio.Queue workers",
+    "difficulty": "hard",
+    "java_trap": "Async worker pool draining a queue until sentinel/join.",
+    "prompt": "async process(items, worker_count, handler) \u2014 handler is async,\nreturn list of handler results sorted. Use asyncio.Queue.",
+    "fn_name": "process"
+  },
+  {
+    "id": 92,
+    "slug": "mp-cpu-bound",
+    "track": "concurrency",
+    "title": "Process pool for CPU work",
+    "difficulty": "medium",
+    "java_trap": "GIL: threads won't help CPU-bound pure Python \u2014 use processes.",
+    "prompt": "cpu_map(xs) squares via ProcessPoolExecutor. Explain GIL in comment.",
+    "fn_name": "cpu_map"
+  },
+  {
+    "id": 93,
+    "slug": "event-wait",
+    "track": "concurrency",
+    "title": "threading.Event handoff",
+    "difficulty": "easy",
+    "java_trap": "CountDownLatch-ish; Event.set/wait.",
+    "prompt": "handoff(prepare, consume): start a thread that waits on Event until\nprepare() returns a value, sets it into a box, then Event.set();\nmain thread... actually: prepare runs in worker after wait? Simpler:\nrun_after_signal(fn): returns (start_fn, thread_getter) \u2014\nToo messy. Instead:\nwait_for_flag(work) starts a daemon thread that blocks on Event until\nyou call the returned release() function; work() then runs; return result via shared box.\nAPI: starter = Gate(); thread runs starter.wait_then(work); later starter.go(); join get result.",
+    "fn_name": "Gate"
+  },
+  {
+    "id": 94,
+    "slug": "asyncio-taskgroup",
+    "track": "concurrency",
+    "title": "TaskGroup structured concurrency",
+    "difficulty": "medium",
+    "java_trap": "Structured concurrency \u2014 TaskGroup cancels siblings on failure (3.11+).",
+    "prompt": "async gather_tg(coros) runs coroutines in asyncio.TaskGroup and returns\nlist of results in input order. If TaskGroup unavailable, fall back to gather.",
+    "fn_name": "gather_tg"
+  },
+  {
+    "id": 95,
+    "slug": "rlock-reentrant",
+    "track": "concurrency",
+    "title": "RLock reentrancy",
+    "difficulty": "easy",
+    "java_trap": "ReentrantLock; threading.RLock allows same-thread reentry.",
+    "prompt": "class Bank: withdraw uses helper that also needs the lock.\nImplement transfer-safe balance with RLock; method .withdraw(n) and internal\n._apply(n) both take the lock.",
+    "fn_name": "Bank"
+  },
+  {
+    "id": 96,
+    "slug": "gil-explanation-fn",
+    "track": "concurrency",
+    "title": "Choose pool: IO vs CPU",
+    "difficulty": "easy",
+    "java_trap": "Interview oral \u2192 code: return 'thread'|'process' for workload type.",
+    "prompt": "choose_pool(kind) where kind is 'io' or 'cpu' \u2192 'thread' or 'process'.",
+    "fn_name": "choose_pool"
+  },
+  {
+    "id": 97,
+    "slug": "retry-backoff",
+    "track": "backend",
+    "title": "Exponential backoff schedule",
+    "difficulty": "easy",
+    "java_trap": "Resilience4j; generate sleep schedule.",
+    "prompt": "backoff_schedule(retries, base=0.1, factor=2) -> list of sleeps length retries.",
+    "fn_name": "backoff_schedule"
+  },
+  {
+    "id": 98,
+    "slug": "token-bucket",
+    "track": "backend",
+    "title": "Token bucket rate limiter",
+    "difficulty": "hard",
+    "java_trap": "Rate limiting algorithm every backend interview loves.",
+    "prompt": "TokenBucket(rate, capacity) with allow(tokens=1) -> bool.\nUse time.monotonic. Refill continuously based on elapsed time.",
+    "fn_name": "TokenBucket"
+  },
+  {
+    "id": 99,
+    "slug": "circuit-breaker",
+    "track": "backend",
+    "title": "Circuit breaker",
+    "difficulty": "hard",
+    "java_trap": "Closed/Open/Half-Open states \u2014 implement a minimal version.",
+    "prompt": "CircuitBreaker(fail_max, reset_timeout) wraps calls:\n  call(fn, *args, **kwargs)\nAfter fail_max consecutive failures, open and reject with CircuitOpenError\nuntil reset_timeout seconds, then allow one trial (half-open).",
+    "fn_name": "CircuitBreaker"
+  },
+  {
+    "id": 100,
+    "slug": "paginate-iterator",
+    "track": "backend",
+    "title": "Cursor pagination iterator",
+    "difficulty": "medium",
+    "java_trap": "Lazy page fetching \u2014 generator over API pages.",
+    "prompt": "iterate_pages(fetch_page) where fetch_page(cursor) -> (items:list, next_cursor|None)\nFirst cursor is None. Yield items one by one.",
+    "fn_name": "iterate_pages"
+  },
+  {
+    "id": 101,
+    "slug": "middleware-chain",
+    "track": "backend",
+    "title": "Onion middleware chain",
+    "difficulty": "medium",
+    "java_trap": "Servlet filters / Express middleware \u2014 compose onion.",
+    "prompt": "apply_middleware(handler, middlewares):\neach middleware is (request, call_next) -> response.\nFirst middleware is outermost. Return final response function(request).",
+    "fn_name": "apply_middleware"
+  },
+  {
+    "id": 102,
+    "slug": "idempotency-cache",
+    "track": "backend",
+    "title": "Idempotency key store",
+    "difficulty": "medium",
+    "java_trap": "Payment APIs \u2014 store response by Idempotency-Key.",
+    "prompt": "IdempotencyStore: begin(key) -> 'new'|'inflight'|'done'\ncomplete(key, result); get(key)->result; fail(key) clears inflight.",
+    "fn_name": "IdempotencyStore"
+  },
+  {
+    "id": 103,
+    "slug": "env-config",
+    "track": "backend",
+    "title": "Env config with coercion",
+    "difficulty": "easy",
+    "java_trap": "@Value / Typesafe config \u2014 parse env with defaults.",
+    "prompt": "get_env(name, default=None, type_=str) reads os.environ.\ntype_ in {str,int,float,bool}. bool accepts true/false/1/0 case-insensitive.\nMissing \u2192 default; if default is None and missing \u2192 KeyError.",
+    "fn_name": "get_env"
+  },
+  {
+    "id": 104,
+    "slug": "structured-log",
+    "track": "backend",
+    "title": "Structured log line",
+    "difficulty": "easy",
+    "java_trap": "JSON logs for backends \u2014 stable key order optional.",
+    "prompt": "log_json(level, msg, **fields) returns a dict suitable for json.dumps with keys level,msg + fields.",
+    "fn_name": "log_json"
+  },
+  {
+    "id": 105,
+    "slug": "streaming-jsonl",
+    "track": "backend",
+    "title": "JSONL stream reader",
+    "difficulty": "medium",
+    "java_trap": "Line-delimited JSON \u2014 memory-safe streaming parse.",
+    "prompt": "read_jsonl(text) yields dicts per non-empty line.",
+    "fn_name": "read_jsonl"
+  },
+  {
+    "id": 106,
+    "slug": "dependency-inject",
+    "track": "backend",
+    "title": "Tiny DI container",
+    "difficulty": "medium",
+    "java_trap": "Spring-lite: register factory by name, resolve once (singleton).",
+    "prompt": "Container with register(name, factory) and resolve(name) caching instance.",
+    "fn_name": "Container"
+  },
+  {
+    "id": 107,
+    "slug": "etag-cache",
+    "track": "backend",
+    "title": "ETag conditional GET helper",
+    "difficulty": "easy",
+    "java_trap": "HTTP caching semantics \u2014 304 vs body.",
+    "prompt": "respond(body, request_etag=None) -> (status, etag, body_or_none)\netag is sha256 hex of body utf-8. If request_etag matches \u2192 304 and body None.\nElse 200 with body.",
+    "fn_name": "respond"
+  },
+  {
+    "id": 108,
+    "slug": "validate-payload",
+    "track": "backend",
+    "title": "Hand-rolled schema validation",
+    "difficulty": "medium",
+    "java_trap": "Bean Validation / Pydantic mental model without the library.",
+    "prompt": "validate(payload, schema) where schema maps field -> type (or (type, required bool)).\nDefault required True. Return cleaned dict or raise ValueError with message.",
+    "fn_name": "validate"
+  },
+  {
+    "id": 109,
+    "slug": "url-join-query",
+    "track": "backend",
+    "title": "URL build with query",
+    "difficulty": "easy",
+    "java_trap": "UriBuilder; urllib.parse.urlencode.",
+    "prompt": "build_url(base, path, query:dict) joins and encodes query. No trailing ? if empty.",
+    "fn_name": "build_url"
+  },
+  {
+    "id": 110,
+    "slug": "chunked-upload",
+    "track": "backend",
+    "title": "Chunked byte upload iterator",
+    "difficulty": "easy",
+    "java_trap": "Stream file in chunks for uploads.",
+    "prompt": "read_chunks(data: bytes, size) yields chunks of at most size.",
+    "fn_name": "read_chunks"
+  },
+  {
+    "id": 111,
+    "slug": "hmac-sign",
+    "track": "backend",
+    "title": "HMAC request signature",
+    "difficulty": "medium",
+    "java_trap": "API signing; hmac.compare_digest for safety.",
+    "prompt": "sign(secret, message) -> hex digest sha256.\nverify(secret, message, signature) -> bool using compare_digest.",
+    "fn_name": "sign"
+  },
+  {
+    "id": 112,
+    "slug": "batch-prompts",
+    "track": "ai-python",
+    "title": "Batch prompts for embedding API",
+    "difficulty": "easy",
+    "java_trap": "Same as batched \u2014 AI APIs need batching for throughput.",
+    "prompt": "batch_texts(texts, n) yield lists size <= n.",
+    "fn_name": "batch_texts"
+  },
+  {
+    "id": 113,
+    "slug": "topk-heap-scores",
+    "track": "ai-python",
+    "title": "Top-k scored documents",
+    "difficulty": "easy",
+    "java_trap": "Retrieval ranking \u2014 heapq.nlargest with key.",
+    "prompt": "topk_docs(docs, k) docs are (id, score) \u2192 k ids by score desc.",
+    "fn_name": "topk_docs"
+  },
+  {
+    "id": 114,
+    "slug": "cosine-similarity",
+    "track": "ai-python",
+    "title": "Cosine similarity pure Python",
+    "difficulty": "medium",
+    "java_trap": "Know the formula without numpy; mention vectorization later.",
+    "prompt": "cosine(a, b) for equal-length vectors. Empty \u2192 0.0. Guard zero norms.",
+    "fn_name": "cosine"
+  },
+  {
+    "id": 115,
+    "slug": "softmax",
+    "track": "ai-python",
+    "title": "Numerically stable softmax",
+    "difficulty": "medium",
+    "java_trap": "Subtract max before exp \u2014 classic ML numerical hygiene.",
+    "prompt": "softmax(xs) -> list of floats summing ~1.",
+    "fn_name": "softmax"
+  },
+  {
+    "id": 116,
+    "slug": "chunk-documents",
+    "track": "ai-python",
+    "title": "Overlap document chunking",
+    "difficulty": "medium",
+    "java_trap": "RAG chunking with overlap \u2014 interview staple for AI eng.",
+    "prompt": "chunk_text(text, size, overlap) splits on character boundaries.\nWindows advance by size-overlap. Reject overlap >= size.",
+    "fn_name": "chunk_text"
+  },
+  {
+    "id": 117,
+    "slug": "tokenize-whitespace",
+    "track": "ai-python",
+    "title": "Simple BPE-ish vocab encode",
+    "difficulty": "medium",
+    "java_trap": "Token ids \u2014 build vocab from corpus, encode unknown as <unk>.",
+    "prompt": "build_vocab(texts, min_freq=1) -> dict token->id (sorted tokens, id from 1; 0 reserved unk).\nencode(text, vocab) -> list ids whitespace tokens.",
+    "fn_name": "build_vocab"
+  },
+  {
+    "id": 118,
+    "slug": "stream-tokens",
+    "track": "ai-python",
+    "title": "SSE token stream assembler",
+    "difficulty": "medium",
+    "java_trap": "LLM streaming \u2014 assemble deltas into final string.",
+    "prompt": "assemble(deltas) where each delta is a string chunk \u2192 final text.",
+    "fn_name": "assemble"
+  },
+  {
+    "id": 119,
+    "slug": "prompt-template",
+    "track": "ai-python",
+    "title": "Safe prompt template",
+    "difficulty": "easy",
+    "java_trap": "str.format with escaped braces for JSON examples.",
+    "prompt": "render(template, **vars) uses str.format_map.\nProvide format_map that leaves missing keys as '{key}'.",
+    "fn_name": "render"
+  },
+  {
+    "id": 120,
+    "slug": "eval-harness",
+    "track": "ai-python",
+    "title": "Tiny eval harness",
+    "difficulty": "medium",
+    "java_trap": "AI eng interviews: accuracy over cases with predicate.",
+    "prompt": "evaluate(cases, predict) cases: list of (input, expected).\npredict(input)->output. Return dict accuracy, total, correct.",
+    "fn_name": "evaluate"
+  },
+  {
+    "id": 121,
+    "slug": "rate-limited-client",
+    "track": "ai-python",
+    "title": "Rate-limited LLM client stub",
+    "difficulty": "medium",
+    "java_trap": "Combine token bucket with call wrapper.",
+    "prompt": "RateLimitedClient(limiter, call_fn): .ask(prompt) waits until limiter.allow()\nthen returns call_fn(prompt). limiter has allow()->bool; busy-wait with\ntime.sleep(0.001) until allowed (ok for exercise).",
+    "fn_name": "RateLimitedClient"
+  },
+  {
+    "id": 122,
+    "slug": "embedding-lookup",
+    "track": "ai-python",
+    "title": "Embedding table lookup",
+    "difficulty": "easy",
+    "java_trap": "dict of vectors; mean-pool token embeddings.",
+    "prompt": "mean_pool(table, token_ids) average vectors; unknown id \u2192 skip; all missing \u2192 zeros dim from any table value or [].",
+    "fn_name": "mean_pool"
+  },
+  {
+    "id": 123,
+    "slug": "attention-scores",
+    "track": "ai-python",
+    "title": "Scaled dot-product scores",
+    "difficulty": "hard",
+    "java_trap": "Attention interview whiteboard in pure Python.",
+    "prompt": "attention(q, ks) q vector, ks list of key vectors (same dim).\nReturn softmax over [dot(q,k)/sqrt(dim) for k in ks].",
+    "fn_name": "attention"
+  },
+  {
+    "id": 124,
+    "slug": "type-hints-generics",
+    "track": "typing-tests",
+    "title": "Generic Stack with TypeVar",
+    "difficulty": "medium",
+    "java_trap": "Java Stack<E>; typing.TypeVar + Generic.",
+    "prompt": "Generic Stack[T] with push/pop/peek. pop on empty raises IndexError.",
+    "fn_name": "Stack"
+  },
+  {
+    "id": 125,
+    "slug": "overload-parse",
+    "track": "typing-tests",
+    "title": "typing.overload documentation",
+    "difficulty": "medium",
+    "java_trap": "Method overloads \u2014 Python uses @overload stubs + one impl.",
+    "prompt": "parse(x: str)->int and parse(x: list[str])->list[int] via overload.\nImplementation accepts both.",
+    "fn_name": "parse"
+  },
+  {
+    "id": 126,
+    "slug": "typed-dict-user",
+    "track": "typing-tests",
+    "title": "TypedDict payload",
+    "difficulty": "easy",
+    "java_trap": "DTOs without classes \u2014 TypedDict.",
+    "prompt": "define UserDict TypedDict with id:int, name:str, active:bool optional total=False for active only \u2014 use inheritance or Required.",
+    "fn_name": "make_user"
+  },
+  {
+    "id": 127,
+    "slug": "pytest-parametrize-fn",
+    "track": "typing-tests",
+    "title": "Parametrize cases builder",
+    "difficulty": "easy",
+    "java_trap": "JUnitParameterized; build list of (input, expected) tuples.",
+    "prompt": "cases_for_square() returns [(0,0),(2,4),(-3,9)] for a square function test table.",
+    "fn_name": "cases_for_square"
+  },
+  {
+    "id": 128,
+    "slug": "dataclass-slots-py312",
+    "track": "typing-tests",
+    "title": "dataclass slots=True",
+    "difficulty": "easy",
+    "java_trap": "Frozen + slots record.",
+    "prompt": "Item dataclass with sku:str, qty:int, slots=True, frozen=True.",
+    "fn_name": "Item"
+  },
+  {
+    "id": 129,
+    "slug": "main-entrypoint",
+    "track": "typing-tests",
+    "title": "__main__ argv parse",
+    "difficulty": "easy",
+    "java_trap": "public static void main; Python __name__ == '__main__'.",
+    "prompt": "parse_args(argv) where argv like ['prog','--name','Ada'] \u2192 {'name':'Ada'}. Only --name supported.",
+    "fn_name": "parse_args"
+  },
+  {
+    "id": 130,
+    "slug": "pathlib-atomic-write",
+    "track": "typing-tests",
+    "title": "Atomic file write",
+    "difficulty": "medium",
+    "java_trap": "Write temp then replace \u2014 crash-safe config writes.",
+    "prompt": "atomic_write(path, text) write via temp file in same dir then os.replace.",
+    "fn_name": "atomic_write"
+  },
+  {
+    "id": 131,
+    "slug": "context-null",
+    "track": "typing-tests",
+    "title": "nullcontext optional resource",
+    "difficulty": "easy",
+    "java_trap": "Optional AutoCloseable; contextlib.nullcontext.",
+    "prompt": "maybe_open(path_or_none) returns context manager yielding file or None.",
+    "fn_name": "maybe_open"
+  },
+  {
+    "id": 132,
+    "slug": "exception-group-notes",
+    "track": "typing-tests",
+    "title": "Exception notes / chaining",
+    "difficulty": "medium",
+    "java_trap": "Suppressed/causes; Python raise X from Y and add_note (3.11).",
+    "prompt": "wrap_failure(fn) calls fn(); on exception raise RuntimeError('wrap') from e\nand if add_note exists, add note 'failed in wrap_failure'.",
+    "fn_name": "wrap_failure"
+  },
+  {
+    "id": 133,
+    "slug": "protocol-supports-close",
+    "track": "typing-tests",
+    "title": "runtime_checkable Protocol",
+    "difficulty": "medium",
+    "java_trap": "instanceof interface; @runtime_checkable Protocol.",
+    "prompt": "SupportsClose Protocol with close(). closer(obj) calls close if isinstance\nvia Protocol, else no-op. Mark runtime_checkable.",
+    "fn_name": "closer"
+  }
+]
